@@ -1,0 +1,148 @@
+@prefix ddd:   <https://ddd-ontology.example.org/ddd/strategic#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ddd-ontology.example.org/ddd/strategic>
+    a owl:Ontology ;
+    dcterms:title "DDD Strategic Design Ontology"@en ;
+    dcterms:description "An OWL 2 RL vocabulary for describing the strategic design layer of Domain-Driven Design: subdomains, bounded contexts, context maps and their relationships."@en ;
+    owl:versionInfo "0.1.0" .
+
+#################################################################
+# Classes
+#################################################################
+
+ddd:Subdomain a owl:Class ;
+    rdfs:label "Subdomain"@en ;
+    rdfs:comment "A distinct part of the overall business domain. Subdomains are classified as core, supporting, or generic."@en .
+
+ddd:CoreDomain a owl:Class ;
+    rdfs:subClassOf ddd:Subdomain ;
+    rdfs:label "Core Domain"@en ;
+    rdfs:comment "The subdomain that gives the business its competitive advantage; the one worth investing most heavily in."@en .
+
+ddd:SupportingSubdomain a owl:Class ;
+    rdfs:subClassOf ddd:Subdomain ;
+    rdfs:label "Supporting Subdomain"@en ;
+    rdfs:comment "A subdomain that supports the core domain but is not itself a differentiator."@en .
+
+ddd:GenericSubdomain a owl:Class ;
+    rdfs:subClassOf ddd:Subdomain ;
+    rdfs:label "Generic Subdomain"@en ;
+    rdfs:comment "A subdomain that could be bought off the shelf instead of built in-house."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ddd:CoreDomain ddd:SupportingSubdomain ddd:GenericSubdomain ) .
+
+ddd:BoundedContext a owl:Class ;
+    rdfs:label "Bounded Context"@en ;
+    rdfs:comment "An explicit boundary within which a particular domain model and its ubiquitous language are consistent."@en .
+
+ddd:ContextMap a owl:Class ;
+    rdfs:label "Context Map"@en ;
+    rdfs:comment "The set of bounded contexts of a system and the relationships between them."@en .
+
+ddd:ContextRelationship a owl:Class ;
+    rdfs:label "Context Relationship"@en ;
+    rdfs:comment "A directed relationship between two bounded contexts within a context map. The concrete relationship types (Partnership, SharedKernel, ...) are disjoint subclasses."@en .
+
+ddd:AsymmetricRelationship a owl:Class ;
+    rdfs:subClassOf ddd:ContextRelationship ;
+    rdfs:label "Asymmetric Relationship"@en ;
+    rdfs:comment "A relationship with a direction: one context is upstream (depended upon), the other downstream (dependent). Only these may use ddd:upstream/ddd:downstream. Symmetric types (Partnership, SharedKernel) must use ddd:fromContext/ddd:toContext."@en .
+
+ddd:Partnership a owl:Class ;
+    rdfs:subClassOf ddd:ContextRelationship ;
+    rdfs:label "Partnership"@en ;
+    rdfs:comment "Two teams coordinate their planning and development; either can fail the other."@en .
+
+ddd:SharedKernel a owl:Class ;
+    rdfs:subClassOf ddd:ContextRelationship ;
+    rdfs:label "Shared Kernel"@en ;
+    rdfs:comment "A subset of the domain model that two contexts explicitly agree to share."@en .
+
+ddd:CustomerSupplier a owl:Class ;
+    rdfs:subClassOf ddd:AsymmetricRelationship ;
+    rdfs:label "Customer-Supplier"@en ;
+    rdfs:comment "The upstream (supplier) context provides for the downstream (customer) context, with negotiated commitments."@en .
+
+ddd:Conformist a owl:Class ;
+    rdfs:subClassOf ddd:AsymmetricRelationship ;
+    rdfs:label "Conformist"@en ;
+    rdfs:comment "The downstream context conforms to the upstream context's model without translation."@en .
+
+ddd:AnticorruptionLayer a owl:Class ;
+    rdfs:subClassOf ddd:AsymmetricRelationship ;
+    rdfs:label "Anticorruption Layer"@en ;
+    rdfs:comment "The downstream context translates the upstream model through an anticorruption layer to protect its own model."@en .
+
+ddd:OpenHostService a owl:Class ;
+    rdfs:subClassOf ddd:AsymmetricRelationship ;
+    rdfs:label "Open Host Service"@en ;
+    rdfs:comment "The upstream context exposes a well-defined protocol/API that any downstream context can consume."@en .
+
+ddd:PublishedLanguage a owl:Class ;
+    rdfs:subClassOf ddd:AsymmetricRelationship ;
+    rdfs:label "Published Language"@en ;
+    rdfs:comment "A well-documented, shared language used for exchange between contexts, often together with an open host service."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        ddd:Partnership
+        ddd:SharedKernel
+        ddd:CustomerSupplier
+        ddd:Conformist
+        ddd:AnticorruptionLayer
+        ddd:OpenHostService
+        ddd:PublishedLanguage
+    ) .
+
+#################################################################
+# Object properties
+#################################################################
+
+ddd:belongsToSubdomain a owl:ObjectProperty ;
+    rdfs:label "belongs to subdomain"@en ;
+    rdfs:domain ddd:BoundedContext ;
+    rdfs:range ddd:Subdomain ;
+    rdfs:comment "Links a bounded context to the subdomain it implements."@en .
+
+ddd:hasContext a owl:ObjectProperty ;
+    rdfs:label "has context"@en ;
+    rdfs:domain ddd:ContextMap ;
+    rdfs:range ddd:BoundedContext ;
+    rdfs:comment "States that a bounded context is part of the context map."@en .
+
+ddd:hasRelationship a owl:ObjectProperty ;
+    rdfs:label "has relationship"@en ;
+    rdfs:domain ddd:ContextMap ;
+    rdfs:range ddd:ContextRelationship ;
+    rdfs:comment "Attaches a relationship between bounded contexts to the context map."@en .
+
+ddd:fromContext a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "from context"@en ;
+    rdfs:domain ddd:ContextRelationship ;
+    rdfs:range ddd:BoundedContext ;
+    rdfs:comment "The source bounded context of the relationship."@en .
+
+ddd:toContext a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "to context"@en ;
+    rdfs:domain ddd:ContextRelationship ;
+    rdfs:range ddd:BoundedContext ;
+    rdfs:comment "The target bounded context of the relationship."@en .
+
+ddd:upstream a owl:ObjectProperty ;
+    rdfs:subPropertyOf ddd:fromContext ;
+    rdfs:label "upstream"@en ;
+    rdfs:domain ddd:AsymmetricRelationship ;
+    rdfs:range ddd:BoundedContext ;
+    rdfs:comment "The upstream context in a customer-supplier style relationship."@en .
+
+ddd:downstream a owl:ObjectProperty ;
+    rdfs:subPropertyOf ddd:toContext ;
+    rdfs:label "downstream"@en ;
+    rdfs:domain ddd:AsymmetricRelationship ;
+    rdfs:range ddd:BoundedContext ;
+    rdfs:comment "The downstream context in a customer-supplier style relationship."@en .

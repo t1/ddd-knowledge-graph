@@ -1,0 +1,24 @@
+# Finds asymmetric relationships (CustomerSupplier, Conformist, ...) that use
+# only ddd:fromContext / ddd:toContext and never ddd:upstream / ddd:downstream.
+# Per the ontology's modeling convention, asymmetric relationships should
+# express direction with upstream/downstream (which imply from/to).
+#
+# Why a query and not the ontology: this direction of the rule (forbidding
+# fromContext/toContext on asymmetric types) requires negation/complement and
+# therefore CANNOT be expressed in OWL 2 RL — so it is checked here via SPARQL.
+# The opposite direction (forbidding upstream/downstream on symmetric types)
+# needs no negation and IS modelled in the ontology via rdfs:domain on
+# ddd:upstream/ddd:downstream = ddd:AsymmetricRelationship (checked by the
+# validator's generic DOMAIN check and by queries/symmetric-misuse.rq).
+PREFIX ddd: <https://ddd-ontology.example.org/ddd/strategic#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?rel ?p ?ctx WHERE {
+  VALUES ?p { ddd:fromContext ddd:toContext }
+  ?rel ?p ?ctx ;
+       a ?type .
+  ?type rdfs:subClassOf* ddd:AsymmetricRelationship .
+  FILTER NOT EXISTS { ?rel ddd:upstream ?u . }
+  FILTER NOT EXISTS { ?rel ddd:downstream ?d . }
+}

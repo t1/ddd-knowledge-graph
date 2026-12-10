@@ -1,0 +1,12 @@
+@prefix ddd:   <https://ddd-ontology.example.org/ddd/tactical#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ddd-ontology.example.org/ddd/tactical>
+    a owl:Ontology ;
+    dcterms:title "DDD Tactical Design Ontology"@en ;
+    dcterms:description "Placeholder for the tactical design layer of Domain-Driven Design (aggregates, entities, value objects, domain events, repositories, services). To be populated in a later iteration."@en ;
+    owl:versionInfo "0.0.0" .
+
+# TODO: add Aggregate, Entity, ValueObject, DomainEvent, Repository,
+# DomainService, ApplicationService, Factory and their properties.
