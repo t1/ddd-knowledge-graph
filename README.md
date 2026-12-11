@@ -8,7 +8,7 @@ strategic (and later tactical) patterns of Domain-Driven Design (Evans, Vaughn).
 | File | Namespace | Content |
 |---|---|---|
 | `ddd-strategic.ttl` | `https://ddd-ontology.example.org/ddd/strategic#` | Subdomains, bounded contexts, context maps, relationship types |
-| `ddd-tactical.ttl`  | `https://ddd-ontology.example.org/ddd/tactical#`  | (placeholder) Aggregates, entities, value objects, events, ... |
+| `ddd-tactical.ttl`  | `https://ddd-ontology.example.org/ddd/tactical#`  | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications; linked to strategic via `containedIn` |
 
 - Language profile: **OWL 2 RL** (a subset of OWL 2 DL — everything here is also
   valid DL, so we can switch profiles later without redesign).
@@ -53,4 +53,3 @@ exactly one source and one target, matching DDD's two-context relationships.
 - [ ] **Before publishing: replace the placeholder base IRI**
   `https://ddd-ontology.example.org/ddd/` with a persistent one — either the
   organization's own domain or a w3id.org registration.
-- [ ] Populate the tactical module.

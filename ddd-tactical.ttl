@@ -1,12 +1,143 @@
-@prefix ddd:   <https://ddd-ontology.example.org/ddd/tactical#> .
-@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix ddd:     <https://ddd-ontology.example.org/ddd/tactical#> .
+@prefix strat:   <https://ddd-ontology.example.org/ddd/strategic#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://ddd-ontology.example.org/ddd/tactical>
-    a owl:Ontology ;
-    dcterms:title "DDD Tactical Design Ontology"@en ;
-    dcterms:description "Placeholder for the tactical design layer of Domain-Driven Design (aggregates, entities, value objects, domain events, repositories, services). To be populated in a later iteration."@en ;
-    owl:versionInfo "0.0.0" .
+    a                   owl:Ontology ;
+    owl:imports         <https://ddd-ontology.example.org/ddd/strategic> ;
+    dcterms:title       "DDD Tactical Design Ontology"@en ;
+    dcterms:description "An OWL 2 RL vocabulary for the tactical design layer of Domain-Driven Design: aggregates, entities, value objects, domain events, repositories, services, factories and specifications. Linked to the strategic module via ddd:containedIn."@en ;
+    owl:versionInfo     "0.1.0" .
 
-# TODO: add Aggregate, Entity, ValueObject, DomainEvent, Repository,
-# DomainService, ApplicationService, Factory and their properties.
+#################################################################
+# Classes
+#################################################################
+
+ddd:DomainObject
+    a            owl:Class ;
+    rdfs:label   "Domain Object"@en ;
+    rdfs:comment "Common superclass of entities and value objects: the building blocks of an aggregate's model. Aggregates themselves are not domain objects — they are consistency boundaries."@en .
+
+ddd:Entity
+    a               owl:Class ;
+    rdfs:subClassOf ddd:DomainObject ;
+    rdfs:label      "Entity"@en ;
+    rdfs:comment    "A domain object with a unique identity that persists across state changes."@en .
+
+ddd:ValueObject
+    a               owl:Class ;
+    rdfs:subClassOf ddd:DomainObject ;
+    rdfs:label      "Value Object"@en ;
+    rdfs:comment    "An immutable domain object without identity, compared by its attributes."@en .
+
+[]
+    a           owl:AllDisjointClasses ;
+    owl:members ( ddd:Entity ddd:ValueObject ) .
+
+ddd:AggregateRoot
+    a               owl:Class ;
+    rdfs:subClassOf ddd:Entity ;
+    rdfs:label      "Aggregate Root"@en ;
+    rdfs:comment    "The single entry point entity of an aggregate; the only member other objects may reference from outside."@en .
+
+ddd:Aggregate
+    a            owl:Class ;
+    rdfs:label   "Aggregate"@en ;
+    rdfs:comment "A cluster of entities and value objects treated as a consistency boundary, identified by its aggregate root."@en .
+
+ddd:DomainEvent
+    a            owl:Class ;
+    rdfs:label   "Domain Event"@en ;
+    rdfs:comment "A record of something that happened in the domain that other parts may react to."@en .
+
+ddd:Repository
+    a            owl:Class ;
+    rdfs:label   "Repository"@en ;
+    rdfs:comment "Mediates between the domain and persistence, exposing collection-like access to aggregates."@en .
+
+ddd:Service
+    a            owl:Class ;
+    rdfs:label   "Service"@en ;
+    rdfs:comment "A stateless operation that does not belong to any entity or value object."@en .
+
+ddd:DomainService
+    a               owl:Class ;
+    rdfs:subClassOf ddd:Service ;
+    rdfs:label      "Domain Service"@en ;
+    rdfs:comment    "A service containing domain logic that does not fit naturally into an entity or value object."@en .
+
+ddd:ApplicationService
+    a               owl:Class ;
+    rdfs:subClassOf ddd:Service ;
+    rdfs:label      "Application Service"@en ;
+    rdfs:comment    "A service orchestrating a use case: coordinates domain objects, transactions, and application flow; contains no domain logic."@en .
+
+[]
+    a           owl:AllDisjointClasses ;
+    owl:members ( ddd:DomainService ddd:ApplicationService ) .
+
+ddd:Factory
+    a            owl:Class ;
+    rdfs:label   "Factory"@en ;
+    rdfs:comment "Encapsulates complex creation logic of aggregates or objects."@en .
+
+ddd:Specification
+    a            owl:Class ;
+    rdfs:label   "Specification"@en ;
+    rdfs:comment "A reusable, composable predicate encapsulating a business rule, e.g. for validation or as repository selection criteria."@en .
+
+#################################################################
+# Object properties
+#################################################################
+
+ddd:containedIn
+    a            owl:ObjectProperty ;
+    rdfs:label   "contained in"@en ;
+    rdfs:domain  ddd:Aggregate ;
+    rdfs:range   strat:BoundedContext ;
+    rdfs:comment "Links an aggregate to the bounded context whose model it belongs to."@en .
+
+ddd:hasAggregateRoot
+    a            owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label   "has aggregate root"@en ;
+    rdfs:domain  ddd:Aggregate ;
+    rdfs:range   ddd:AggregateRoot ;
+    rdfs:comment "The single entry-point entity of the aggregate."@en .
+
+ddd:partOfAggregate
+    a            owl:ObjectProperty ;
+    rdfs:label   "part of aggregate"@en ;
+    rdfs:domain  ddd:DomainObject ;
+    rdfs:range   ddd:Aggregate ;
+    rdfs:comment "Links an entity or value object to the aggregate it belongs to."@en .
+
+ddd:raisedBy
+    a            owl:ObjectProperty ;
+    rdfs:label   "raised by"@en ;
+    rdfs:domain  ddd:Aggregate ;
+    rdfs:range   ddd:DomainEvent ;
+    rdfs:comment "A domain event raised by the aggregate."@en .
+
+ddd:persists
+    a            owl:ObjectProperty ;
+    rdfs:label   "persists"@en ;
+    rdfs:domain  ddd:Repository ;
+    rdfs:range   ddd:Aggregate ;
+    rdfs:comment "The aggregate type a repository provides access to."@en .
+
+ddd:appliesTo
+    a            owl:ObjectProperty ;
+    rdfs:label   "applies to"@en ;
+    rdfs:domain  ddd:Specification ;
+    rdfs:range   ddd:Aggregate ;
+    rdfs:comment "The aggregate (or its model) a specification constrains or selects."@en .
+
+ddd:composedOf
+    a            owl:ObjectProperty ;
+    rdfs:label   "composed of"@en ;
+    rdfs:domain  ddd:Specification ;
+    rdfs:range   ddd:Specification ;
+    rdfs:comment "Other specifications this one is composed with (AND/OR/NOT)."@en .

@@ -1,0 +1,30 @@
+@prefix ddd:     <https://ddd-ontology.example.org/ddd/strategic#> .
+@prefix t:       <https://ddd-ontology.example.org/ddd/tactical#> .
+@prefix :        <https://ddd-ontology.example.org/example/shipping/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# --- Shipping bounded context -------------------------------------------------
+# The "Order" concept also exists here — the same term, different meaning
+# (ubiquitous language diverges across contexts); modelled as its own aggregate.
+
+:shipping
+    a          ddd:SupportingSubdomain ;
+    rdfs:label "Shipping"@en .
+
+:shippingContext
+    a                      ddd:BoundedContext ;
+    rdfs:label             "Shipping Context"@en ;
+    ddd:belongsToSubdomain :shipping .
+
+:orderAggregate
+    a                   t:Aggregate ;
+    rdfs:label          "Order aggregate (Shipping context)"@en ;
+    dcterms:description "Order as modeled by the Shipping context: only what is needed to ship — items, address, shipment state."@en ;
+    t:containedIn       :shippingContext ;
+    t:hasAggregateRoot  :orderEntity .
+
+:orderEntity
+    a                 t:AggregateRoot ;
+    rdfs:label        "Order (root entity, Shipping context)"@en ;
+    t:partOfAggregate :orderAggregate .

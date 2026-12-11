@@ -16,31 +16,31 @@
     rdfs:label "Order Context"@en ;
     ddd:belongsToSubdomain :coreSales .
 
-:authContext a ddd:BoundedContext ;
+:iamContext a ddd:BoundedContext ;
     rdfs:label "Auth Context"@en ;
     # ERROR 2: belongsToSubdomain must point to a Subdomain, not a BoundedContext
-    ddd:belongsToSubdomain :authContext .
+    ddd:belongsToSubdomain :iamContext .
 
 :map a ddd:ContextMap ;
     rdfs:label "Broken map"@en ;
-    ddd:hasContext :orderContext , :authContext ;
+    ddd:hasContext :orderContext , :iamContext ;
     ddd:hasRelationship :rel1 , :rel2 .
 
 # ERROR 3: one relationship typed as two disjoint relationship types
 # (Conformist and SharedKernel at the same time)
 :rel1 a ddd:Conformist , ddd:SharedKernel ;
-    ddd:fromContext :authContext ;
-    ddd:toContext :orderContext .
+    ddd:from :iamContext ;
+    ddd:to :orderContext .
 
 # ERROR 4: fromContext must point to a BoundedContext, not a ContextMap
 :rel2 a ddd:Partnership ;
-    ddd:fromContext :map ;
-    ddd:toContext :orderContext .
+    ddd:from :map ;
+    ddd:to :orderContext .
 
 # ERROR 5: relationship exists but is not attached to any context map (orphan)
 :relOrphan a ddd:OpenHostService ;
-    ddd:fromContext :authContext ;
-    ddd:toContext :orderContext .
+    ddd:from :iamContext ;
+    ddd:to :orderContext .
 
 # ERROR 6: context in the map without a subdomain (completeness gap)
 :shippingContext a ddd:BoundedContext ;
@@ -50,15 +50,15 @@
 # (Partnership is not an AsymmetricRelationship; from/toContext required)
 :relSymmetric a ddd:Partnership ;
     ddd:upstream :orderContext ;
-    ddd:downstream :authContext .
+    ddd:downstream :iamContext .
 
 # ERROR 8: asymmetric relationship uses only from/toContext, no
 # upstream/downstream (detected by queries/asymmetric-without-direction.rq)
 :relNoDirection a ddd:CustomerSupplier ;
-    ddd:fromContext :authContext ;
-    ddd:toContext :orderContext .
+    ddd:from :iamContext ;
+    ddd:to :orderContext .
 
 # ERROR 9: relationship with more than one fromContext (fromContext is functional)
 :relTwoSources a ddd:Partnership ;
-    ddd:fromContext :authContext , :orderContext ;
-    ddd:toContext :orderContext .
+    ddd:from :iamContext , :orderContext ;
+    ddd:to :orderContext .

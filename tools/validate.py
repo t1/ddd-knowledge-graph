@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate an architecture instance file against the DDD strategic ontology.
 
-Usage: python3 tools/validate.py examples/example-architecture.ttl
+Usage: python3 tools/validate.py examples/example-architecture.ttl examples/order-context.ttl examples/shipping-context.ttl
 Detects:
   1. disjointness violations (OWL reasoning would flag these as inconsistent)
   2. domain/range violations of the ontology's properties
@@ -15,7 +15,9 @@ DDD = Namespace("https://ddd-ontology.example.org/ddd/strategic#")
 
 g = Graph()
 g.parse("ddd-strategic.ttl", format="turtle")
-g.parse(sys.argv[1], format="turtle")
+g.parse("ddd-tactical.ttl", format="turtle")
+for f in sys.argv[1:]:
+    g.parse(f, format="turtle")
 
 errors = []
 
@@ -104,8 +106,8 @@ for row in g.query(MISSING_DIRECTION):
     )
 
 if errors:
-    print(f"{len(errors)} problem(s) found in {sys.argv[1]}:")
+    print(f"{len(errors)} problem(s) found in {sys.argv[1:]}:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"{sys.argv[1]}: OK, no problems found")
+print(f"{sys.argv[1:]}: OK, no problems found")
