@@ -1,13 +1,12 @@
-#!/usr/bin/env python3
-"""Validate an architecture instance file against the DDD strategic ontology.
+#!/usr/bin/env -S uv run --with rdflib python3
+"""Validate architecture instance files against the DDD ontology.
 
-Usage: python3 tools/validate.py examples/example-architecture.ttl examples/order-context.ttl examples/shipping-context.ttl
-Detects:
-  1. disjointness violations (OWL reasoning would flag these as inconsistent)
-  2. domain/range violations of the ontology's properties
-  3. relationships not attached to any context map
-  4. contexts in a map without a subdomain
+Usage: tools/validate <instance.ttl>...
+
+Checks are derived from the ontology modules and all `queries/check-*.rq` rules.
 """
+import glob
+import os
 import sys
 from rdflib import Graph, Namespace, RDF, RDFS, OWL
 
@@ -94,16 +93,17 @@ for p in g.subjects(RDF.type, OWL.FunctionalProperty):
                 f"FUNCTIONAL: {s} has {len(objs)} values for {p.split('#')[-1]}: {sorted(map(str, objs))}"
             )
 
-# --- 5. asymmetric relationships without upstream/downstream ---------------
-# (the opposite direction — upstream/downstream on symmetric types — is
-#  already enforced by rdfs:domain in the ontology, see DOMAIN check above)
-with open("queries/asymmetric-without-direction.rq") as f:
-    MISSING_DIRECTION = f.read()
-for row in g.query(MISSING_DIRECTION):
-    errors.append(
-        f"MISSING DIRECTION: asymmetric relationship {row.rel} uses {row.p.split('#')[-1]} "
-        f"but has no ddd:upstream/ddd:downstream"
-    )
+# --- 5. SPARQL rule checks ---------------------------------------------------
+# Negation-based rules that OWL 2 RL cannot express, one file per rule in
+# queries/check-*.rq; every result row is reported as a problem.
+# (The opposite direction — upstream/downstream on symmetric types — needs no
+#  negation and is already enforced by rdfs:domain in the ontology, see the
+#  DOMAIN check above.)
+for qfile in sorted(glob.glob("queries/check-*.rq")):
+    with open(qfile) as f:
+        rule = f.read()
+    for row in g.query(rule):
+        errors.append(f"{os.path.basename(qfile)}: {row.asdict()}")
 
 if errors:
     print(f"{len(errors)} problem(s) found in {sys.argv[1:]}:")

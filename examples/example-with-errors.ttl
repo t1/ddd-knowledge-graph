@@ -32,7 +32,7 @@
     ddd:from :iamContext ;
     ddd:to :orderContext .
 
-# ERROR 4: fromContext must point to a BoundedContext, not a ContextMap
+# ERROR 4: from must point to a BoundedContext, not a ContextMap
 :rel2 a ddd:Partnership ;
     ddd:from :map ;
     ddd:to :orderContext .
@@ -47,18 +47,18 @@
     rdfs:label "Shipping Context"@en .
 
 # ERROR 7: upstream/downstream used on a symmetric relationship type
-# (Partnership is not an AsymmetricRelationship; from/toContext required)
+# (Partnership is not an AsymmetricRelationship; from/to required)
 :relSymmetric a ddd:Partnership ;
     ddd:upstream :orderContext ;
     ddd:downstream :iamContext .
 
-# ERROR 8: asymmetric relationship uses only from/toContext, no
+# ERROR 8: asymmetric relationship uses only from/to, no
 # upstream/downstream (detected by queries/asymmetric-without-direction.rq)
 :relNoDirection a ddd:CustomerSupplier ;
     ddd:from :iamContext ;
     ddd:to :orderContext .
 
-# ERROR 9: relationship with more than one fromContext (fromContext is functional)
+# ERROR 9: relationship with more than one from (from is functional)
 :relTwoSources a ddd:Partnership ;
     ddd:from :iamContext , :orderContext ;
     ddd:to :orderContext .
