@@ -43,3 +43,11 @@ relationships.
 
 The trade-off: the reverse rule — "asymmetric relationships must not use plain `from`/`to`" — needs negation and cannot
 be expressed in OWL 2 RL, so it is checked by a SPARQL rule instead of the ontology.
+
+## References
+
+- Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003) — <https://www.informit.com/store/domain-driven-design-tackling-complexity-in-the-heart-9780321125217>
+- Vernon, *Implementing Domain-Driven Design* (2013) — <https://www.informit.com/store/implementing-domain-driven-design-9780321834577>
+- Context Mapper project (term names follow it) — <https://contextmapper.org/>
+- Eric Evans' site, incl. the free DDD Reference — <https://www.domainlanguage.com/>
+- DDD Community — <https://www.dddcommunity.org/>

@@ -8,6 +8,9 @@
     a                   owl:Ontology ;
     dcterms:title       "DDD Strategic Design Ontology"@en ;
     dcterms:description "An OWL 2 RL vocabulary for describing the strategic design layer of Domain-Driven Design: subdomains, bounded contexts, context maps and their relationships."@en ;
+    rdfs:seeAlso        <https://www.informit.com/store/domain-driven-design-tackling-complexity-in-the-heart-9780321125217> ,
+                        <https://www.informit.com/store/implementing-domain-driven-design-9780321834577> ,
+                        <https://contextmapper.org/> ;
     owl:versionInfo     "0.1.0" .
 
 #################################################################
