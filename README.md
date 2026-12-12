@@ -3,9 +3,8 @@
 An RDF/OWL vocabulary for describing software architectures using the strategic and tactical patterns of Domain-Driven
 Design (Evans, Vaughn).
 
-> **Note:** the namespace `https://w3id.org/ddd-knowledge-graph#` is registered via
-> [w3id PR #7513](https://github.com/perma-id/w3id.org/pull/7513) and will not dereference until that PR is
-> merged. Until then, the IRIs are placeholders-in-progress, not broken links. You can use it just fine, already.
+The namespace `https://w3id.org/ddd-knowledge-graph#` is registered on [w3id.org](https://w3id.org/ddd-knowledge-graph/)
+(redirecting to this repository's GitHub Pages) — all term IRIs dereference.
 
 ## Modules
 
