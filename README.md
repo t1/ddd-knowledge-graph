@@ -9,10 +9,10 @@ Design (Evans, Vaughn).
 
 ## Modules
 
-| File                | Content                                                                                               |
-|---------------------|-------------------------------------------------------------------------------------------------------|
-| `ddd-strategic.ttl` | Subdomains, bounded contexts, context maps, relationship types                                        |
-| `ddd-tactical.ttl`  | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
+| File                                     | Content                                                                                               |
+|------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| [`ddd-strategic.ttl`](ddd-strategic.ttl) | Subdomains, bounded contexts, context maps, relationship types                                        |
+| [`ddd-tactical.ttl`](ddd-tactical.ttl)   | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
 
 Both modules share the single namespace `https://w3id.org/ddd-knowledge-graph#` — instance files use just `ddd:` for
 strategic and tactical terms alike.
@@ -46,8 +46,10 @@ be expressed in OWL 2 RL, so it is checked by a SPARQL rule instead of the ontol
 
 ## References
 
-- Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003) — <https://www.informit.com/store/domain-driven-design-tackling-complexity-in-the-heart-9780321125217>
-- Vernon, *Implementing Domain-Driven Design* (2013) — <https://www.informit.com/store/implementing-domain-driven-design-9780321834577>
+- Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software*
+  (2003) — <https://www.informit.com/store/domain-driven-design-tackling-complexity-in-the-heart-9780321125217>
+- Vernon, *Implementing Domain-Driven Design*
+  (2013) — <https://www.informit.com/store/implementing-domain-driven-design-9780321834577>
 - Context Mapper project (term names follow it) — <https://contextmapper.org/>
 - Eric Evans' site, incl. the free DDD Reference — <https://www.domainlanguage.com/>
 - DDD Community — <https://www.dddcommunity.org/>
