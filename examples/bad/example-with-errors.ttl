@@ -1,64 +1,75 @@
-@prefix ddd:   <https://ddd-ontology.example.org/ddd/strategic#> .
-@prefix :      <https://ddd-ontology.example.org/broken-example/> .
-@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :     <https://ddd-ontology.example.org/broken-example/> .
+@prefix ddd:  <https://ddd-ontology.example.org/ddd#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 # This file INTENTIONALLY contains modelling errors.
 # Each error is marked with "# ERROR n:" and is detectable by the checks
 # described in README / validation queries.
 
-:coreSales a ddd:CoreDomain ;
+:coreSales
+    a          ddd:CoreDomain ;
     rdfs:label "Sales"@en .
 
 # ERROR 1: same subdomain typed as two disjoint classes (CoreDomain + GenericSubdomain)
 :coreSales a ddd:GenericSubdomain .
 
-:orderContext a ddd:BoundedContext ;
-    rdfs:label "Order Context"@en ;
+:orderContext
+    a                      ddd:BoundedContext ;
+    rdfs:label             "Order Context"@en ;
     ddd:belongsToSubdomain :coreSales .
 
-:iamContext a ddd:BoundedContext ;
-    rdfs:label "Auth Context"@en ;
+:iamContext
+    a                      ddd:BoundedContext ;
+    rdfs:label             "Auth Context"@en ;
     # ERROR 2: belongsToSubdomain must point to a Subdomain, not a BoundedContext
     ddd:belongsToSubdomain :iamContext .
 
-:map a ddd:ContextMap ;
-    rdfs:label "Broken map"@en ;
-    ddd:hasContext :orderContext , :iamContext ;
-    ddd:hasRelationship :rel1 , :rel2 .
+:map
+    a                   ddd:ContextMap ;
+    rdfs:label          "Broken map"@en ;
+    ddd:hasContext      :orderContext, :iamContext ;
+    ddd:hasRelationship :rel1, :rel2 .
 
 # ERROR 3: one relationship typed as two disjoint relationship types
 # (Conformist and SharedKernel at the same time)
-:rel1 a ddd:Conformist , ddd:SharedKernel ;
+:rel1
+    a        ddd:Conformist, ddd:SharedKernel ;
     ddd:from :iamContext ;
-    ddd:to :orderContext .
+    ddd:to   :orderContext .
 
 # ERROR 4: from must point to a BoundedContext, not a ContextMap
-:rel2 a ddd:Partnership ;
+:rel2
+    a        ddd:Partnership ;
     ddd:from :map ;
-    ddd:to :orderContext .
+    ddd:to   :orderContext .
 
 # ERROR 5: relationship exists but is not attached to any context map (orphan)
-:relOrphan a ddd:OpenHostService ;
+:relOrphan
+    a        ddd:OpenHostService ;
     ddd:from :iamContext ;
-    ddd:to :orderContext .
+    ddd:to   :orderContext .
 
 # ERROR 6: context in the map without a subdomain (completeness gap)
-:shippingContext a ddd:BoundedContext ;
+:shippingContext
+    a          ddd:BoundedContext ;
     rdfs:label "Shipping Context"@en .
 
 # ERROR 7: upstream/downstream used on a symmetric relationship type
 # (Partnership is not an AsymmetricRelationship; from/to required)
-:relSymmetric a ddd:Partnership ;
-    ddd:upstream :orderContext ;
+:relSymmetric
+    a              ddd:Partnership ;
+    ddd:upstream   :orderContext ;
     ddd:downstream :iamContext .
 
 # ERROR 8: asymmetric relationship uses only from/to, no
 # upstream/downstream (detected by queries/asymmetric-without-direction.rq)
-:relNoDirection a ddd:CustomerSupplier ;
+:relNoDirection
+    a        ddd:CustomerSupplier ;
     ddd:from :iamContext ;
-    ddd:to :orderContext .
+    ddd:to   :orderContext .
 
 # ERROR 9: relationship with more than one from (from is functional)
-:relTwoSources a ddd:Partnership ;
-    ddd:from :iamContext , :orderContext ;
-    ddd:to :orderContext .
+:relTwoSources
+    a        ddd:Partnership ;
+    ddd:from :iamContext, :orderContext ;
+    ddd:to   :orderContext .

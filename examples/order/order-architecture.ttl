@@ -1,12 +1,12 @@
-@prefix ddd:     <https://ddd-ontology.example.org/ddd/strategic#> .
-@prefix :        <https://ddd-ontology.example.org/example/> .
-@prefix ord:     <https://ddd-ontology.example.org/example/order/> .
-@prefix shi:     <https://ddd-ontology.example.org/example/shipping/> .
-@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix :         <https://ddd-ontology.example.org/example/> .
+@prefix ddd:      <https://ddd-ontology.example.org/ddd#> .
+@prefix order:    <https://ddd-ontology.example.org/example/order/> .
+@prefix shipping: <https://ddd-ontology.example.org/example/shipping/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
 
 # --- Context map (shared) -----------------------------------------------------
-# Per-context content lives in order-context.ttl (ord:) and shipping-context.ttl (shi:).
+# Per-context content lives in order-context.ttl (order:) and shipping-context.ttl (shipping:).
 
 :iam
     a          ddd:GenericSubdomain ;
@@ -20,7 +20,7 @@
 :shopMap
     a                   ddd:ContextMap ;
     rdfs:label          "Shop context map"@en ;
-    ddd:hasContext      ord:orderContext, shi:shippingContext, :iamContext ;
+    ddd:hasContext      order:context, shipping:context, :iamContext ;
     ddd:hasRelationship :rel-order-shipping-tec, :rel-order-auth, :rel-order-shipping-org .
 
 :rel-order-auth
@@ -28,17 +28,17 @@
     rdfs:label          "ACL towards Auth Context"@en ;
     dcterms:description "Order protects itself from the generic Auth context's model via an ACL"@en ;
     ddd:upstream        :iamContext ;
-    ddd:downstream      ord:orderContext .
+    ddd:downstream      order:context .
 
 :rel-order-shipping-tec
     a                   ddd:CustomerSupplier ;
     dcterms:description "Order calls Shipping"@en ;
-    ddd:downstream      ord:orderContext ;
-    ddd:upstream        shi:shippingContext .
+    ddd:downstream      order:context ;
+    ddd:upstream        shipping:context .
 
 :rel-order-shipping-org
     a                   ddd:Partnership ;
     rdfs:label          "Partnership between Order and Shipping"@en ;
     dcterms:description "The teams of Order and Shipping coordinate APIs on eye-level."@en ;
-    ddd:from            ord:orderContext ;
-    ddd:to              shi:shippingContext .
+    ddd:from            order:context ;
+    ddd:to              shipping:context .

@@ -7,8 +7,11 @@ Design (Evans, Vaughn).
 
 | File                | Namespace                                         | Content                                                                                               |
 |---------------------|---------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| `ddd-strategic.ttl` | `https://ddd-ontology.example.org/ddd/strategic#` | Subdomains, bounded contexts, context maps, relationship types                                        |
-| `ddd-tactical.ttl`  | `https://ddd-ontology.example.org/ddd/tactical#`  | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
+| `ddd-strategic.ttl` | `https://ddd-ontology.example.org/ddd#` | Subdomains, bounded contexts, context maps, relationship types                                        |
+| `ddd-tactical.ttl`  | `https://ddd-ontology.example.org/ddd#`  | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
+
+Both modules share the single namespace `https://ddd-ontology.example.org/ddd#` — instance files use just `ddd:`
+for strategic and tactical terms alike.
 
 - Language profile: **OWL 2 RL** (a subset of OWL 2 DL — everything here is also valid DL, so we can switch profiles
   later without redesign).
@@ -21,7 +24,7 @@ Describe your own architecture as instance data (see `examples/`), then query it
 reasoner/SHACL, e.g.:
 
 ```bash
-tools/validate examples/example-architecture.ttl examples/order-context.ttl examples/shipping-context.ttl
+tools/validate examples/order/*.ttl
 ```
 
 Checks your files against the OWL ontology as well as all `queries/check-*.rq` files.

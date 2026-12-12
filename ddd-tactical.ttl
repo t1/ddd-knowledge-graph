@@ -1,16 +1,11 @@
-@prefix ddd:     <https://ddd-ontology.example.org/ddd/tactical#> .
-@prefix strat:   <https://ddd-ontology.example.org/ddd/strategic#> .
+@prefix ddd:     <https://ddd-ontology.example.org/ddd#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-<https://ddd-ontology.example.org/ddd/tactical>
-    a                   owl:Ontology ;
-    owl:imports         <https://ddd-ontology.example.org/ddd/strategic> ;
-    dcterms:title       "DDD Tactical Design Ontology"@en ;
-    dcterms:description "An OWL 2 RL vocabulary for the tactical design layer of Domain-Driven Design: aggregates, entities, value objects, domain events, repositories, services, factories and specifications. Linked to the strategic module via ddd:containedIn."@en ;
-    owl:versionInfo     "0.1.0" .
+# Tactical module of the ontology <https://ddd-ontology.example.org/ddd>
+# (declared in ddd-strategic.ttl); shares the ddd: namespace.
 
 #################################################################
 # Classes
@@ -97,7 +92,7 @@ ddd:containedIn
     a            owl:ObjectProperty ;
     rdfs:label   "contained in"@en ;
     rdfs:domain  ddd:Aggregate ;
-    rdfs:range   strat:BoundedContext ;
+    rdfs:range   ddd:BoundedContext ;
     rdfs:comment "Links an aggregate to the bounded context whose model it belongs to."@en .
 
 ddd:hasAggregateRoot

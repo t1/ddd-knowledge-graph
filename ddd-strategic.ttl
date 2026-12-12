@@ -1,10 +1,10 @@
-@prefix ddd:     <https://ddd-ontology.example.org/ddd/strategic#> .
+@prefix ddd:     <https://ddd-ontology.example.org/ddd#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-<https://ddd-ontology.example.org/ddd/strategic>
+<https://ddd-ontology.example.org/ddd>
     a                   owl:Ontology ;
     dcterms:title       "DDD Strategic Design Ontology"@en ;
     dcterms:description "An OWL 2 RL vocabulary for describing the strategic design layer of Domain-Driven Design: subdomains, bounded contexts, context maps and their relationships."@en ;

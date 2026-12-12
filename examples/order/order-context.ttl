@@ -1,0 +1,40 @@
+@prefix :        <https://ddd-ontology.example.org/example/order/> .
+@prefix ddd:     <https://ddd-ontology.example.org/ddd#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# --- Order bounded context ------------------------------------------------
+
+:subdomain
+    a          ddd:CoreDomain ;
+    rdfs:label "Order"@en .
+
+:context
+    a                      ddd:BoundedContext ;
+    rdfs:label             "Order Context"@en ;
+    ddd:belongsToSubdomain :subdomain .
+
+# --- Tactical model of the Order context ----------------------------------
+
+:orderAggregate
+    a                    ddd:Aggregate ;
+    rdfs:label           "Order aggregate (Order context)"@en ;
+    dcterms:description  "Order as modeled by the Order context: places, prices and owns the order lifecycle."@en ;
+    ddd:containedIn      :context ;
+    ddd:hasAggregateRoot :orderEntity .
+
+:orderEntity
+    a                   ddd:AggregateRoot ;
+    rdfs:label          "Order (root entity, Order context)"@en ;
+    ddd:partOfAggregate :orderAggregate .
+
+:orderPlacedEvent
+    a          ddd:DomainEvent ;
+    rdfs:label "OrderPlaced"@en .
+
+:orderAggregate ddd:raisedBy :orderPlacedEvent .
+
+:orderRepository
+    a            ddd:Repository ;
+    rdfs:label   "Order Repository"@en ;
+    ddd:persists :orderAggregate .
