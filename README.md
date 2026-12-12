@@ -5,10 +5,10 @@ Design (Evans, Vaughn).
 
 ## Modules
 
-| File                | Namespace                                         | Content                                                                                               |
-|---------------------|---------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| `ddd-strategic.ttl` | `https://ddd-ontology.example.org/ddd#` | Subdomains, bounded contexts, context maps, relationship types                                        |
-| `ddd-tactical.ttl`  | `https://ddd-ontology.example.org/ddd#`  | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
+| File                | Content                                                                                               |
+|---------------------|-------------------------------------------------------------------------------------------------------|
+| `ddd-strategic.ttl` | Subdomains, bounded contexts, context maps, relationship types                                        |
+| `ddd-tactical.ttl`  | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
 
 Both modules share the single namespace `https://ddd-ontology.example.org/ddd#` — instance files use just `ddd:`
 for strategic and tactical terms alike.
