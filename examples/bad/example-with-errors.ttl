@@ -1,5 +1,5 @@
-@prefix :     <https://ddd-ontology.example.org/broken-example/> .
-@prefix ddd:  <https://ddd-ontology.example.org/ddd#> .
+@prefix :     <https://w3id.org/ddd-knowledge-graph/broken-example/> .
+@prefix ddd:  <https://w3id.org/ddd-knowledge-graph#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 # This file INTENTIONALLY contains modelling errors.

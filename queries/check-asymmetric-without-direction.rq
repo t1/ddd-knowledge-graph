@@ -10,7 +10,7 @@
 # needs no negation and IS modelled in the ontology via rdfs:domain on
 # ddd:upstream/ddd:downstream = ddd:AsymmetricRelationship (checked by the
 # validator's generic DOMAIN check).
-PREFIX ddd: <https://ddd-ontology.example.org/ddd#>
+PREFIX ddd: <https://w3id.org/ddd-knowledge-graph#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

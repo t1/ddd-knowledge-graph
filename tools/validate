@@ -10,7 +10,7 @@ import os
 import sys
 from rdflib import Graph, Namespace, RDF, RDFS, OWL
 
-DDD = Namespace("https://ddd-ontology.example.org/ddd#")
+DDD = Namespace("https://w3id.org/ddd-knowledge-graph#")
 
 g = Graph()
 g.parse("ddd-strategic.ttl", format="turtle")

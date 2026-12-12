@@ -1,10 +1,10 @@
-@prefix ddd:     <https://ddd-ontology.example.org/ddd#> .
+@prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-# Tactical module of the ontology <https://ddd-ontology.example.org/ddd>
+# Tactical module of the ontology <https://w3id.org/ddd-knowledge-graph>
 # (declared in ddd-strategic.ttl); shares the ddd: namespace.
 
 #################################################################

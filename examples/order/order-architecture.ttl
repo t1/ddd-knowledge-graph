@@ -1,7 +1,7 @@
-@prefix :         <https://ddd-ontology.example.org/example/> .
-@prefix ddd:      <https://ddd-ontology.example.org/ddd#> .
-@prefix order:    <https://ddd-ontology.example.org/example/order/> .
-@prefix shipping: <https://ddd-ontology.example.org/example/shipping/> .
+@prefix :         <https://w3id.org/ddd-knowledge-graph/example/> .
+@prefix ddd:      <https://w3id.org/ddd-knowledge-graph#> .
+@prefix order:    <https://w3id.org/ddd-knowledge-graph/example/order/> .
+@prefix shipping: <https://w3id.org/ddd-knowledge-graph/example/shipping/> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 

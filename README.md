@@ -3,6 +3,10 @@
 An RDF/OWL vocabulary for describing software architectures using the strategic and tactical patterns of Domain-Driven
 Design (Evans, Vaughn).
 
+> **Note:** the namespace `https://w3id.org/ddd-knowledge-graph#` is registered via
+> [w3id PR #7513](https://github.com/perma-id/w3id.org/pull/7513) and will not dereference until that PR is
+> merged. Until then, the IRIs are placeholders-in-progress, not broken links. You can use it just fine, already.
+
 ## Modules
 
 | File                | Content                                                                                               |
@@ -10,8 +14,8 @@ Design (Evans, Vaughn).
 | `ddd-strategic.ttl` | Subdomains, bounded contexts, context maps, relationship types                                        |
 | `ddd-tactical.ttl`  | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
 
-Both modules share the single namespace `https://ddd-ontology.example.org/ddd#` — instance files use just `ddd:`
-for strategic and tactical terms alike.
+Both modules share the single namespace `https://w3id.org/ddd-knowledge-graph#` — instance files use just `ddd:` for
+strategic and tactical terms alike.
 
 - Language profile: **OWL 2 RL** (a subset of OWL 2 DL — everything here is also valid DL, so we can switch profiles
   later without redesign).
@@ -39,8 +43,3 @@ relationships.
 
 The trade-off: the reverse rule — "asymmetric relationships must not use plain `from`/`to`" — needs negation and cannot
 be expressed in OWL 2 RL, so it is checked by a SPARQL rule instead of the ontology.
-
-## TODOs
-
-- [ ] **Before publishing: replace the placeholder base IRI** `https://ddd-ontology.example.org/ddd/` with a persistent
-  one: some organization's own domain or a w3id.org registration.
