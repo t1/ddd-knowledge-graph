@@ -32,8 +32,12 @@ def supers(c):
     return result
 
 def types_of(x):
-    """All classes x is an instance of, via rdf:type + subclass closure."""
+    """All classes x is an instance of, via rdf:type + subclass closure.
+    Literals are always instances of rdfs:Literal (RDF 1.1)."""
+    from rdflib.term import Literal
     result = set()
+    if isinstance(x, Literal):
+        result.add(RDFS.Literal)
     for t in g.objects(x, RDF.type):
         result |= supers(t)
     return result

@@ -43,6 +43,17 @@ relationships.
 The trade-off: the reverse rule — "asymmetric relationships must not use plain `from`/`to`" — needs negation and cannot
 be expressed in OWL 2 RL, so it is checked by a SPARQL rule instead of the ontology.
 
+### Instance data conventions
+
+Good defaults when writing Turtle instance data against this ontology (deviate when there is a reason):
+
+- **One block per entity** — all edges of an entity in a single Turtle block, in the file where it primarily belongs
+  (context + aggregates in `<context>-context.ttl`, terms in `glossary.ttl`).
+- **Naming** — camelCase `<concept><Type>`, e.g. `orderAggregate`, `orderTerm`, `orderStatusEnum`.
+- **Glossary vs. model** — `ddd:hasTerm` links a context only to `ddd:UbiquitousLanguageTerm`s; model elements reference
+  their term via `ddd:realizesTerm`; enum members are `ddd:EnumValue`s via `ddd:hasValue`, never glossary terms.
+- **Prefixes** — empty prefix `:` first (things defined in the file), then `ddd:` for ontology terms.
+
 ## References
 
 - Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software*

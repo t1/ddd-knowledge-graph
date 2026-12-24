@@ -12,7 +12,8 @@
 :context
     a                      ddd:BoundedContext ;
     rdfs:label             "Order Context"@en ;
-    ddd:belongsToSubdomain :subdomain .
+    ddd:belongsToSubdomain :subdomain ;
+    ddd:hasTerm            :orderTerm, :orderStatusTerm .
 
 # --- Tactical model of the Order context ----------------------------------
 
@@ -21,7 +22,9 @@
     rdfs:label           "Order aggregate (Order context)"@en ;
     dcterms:description  "Order as modeled by the Order context: places, prices and owns the order lifecycle."@en ;
     ddd:containedIn      :context ;
-    ddd:hasAggregateRoot :orderEntity .
+    ddd:hasAggregateRoot :orderEntity ;
+    ddd:realizesTerm     :orderTerm ;
+    ddd:referencesEntity <https://w3id.org/ddd-knowledge-graph/example/shipping/orderEntity> .
 
 :orderEntity
     a                   ddd:AggregateRoot ;
@@ -34,7 +37,30 @@
 
 :orderAggregate ddd:raisedBy :orderPlacedEvent .
 
+:orderAggregate ddd:raisedBy :orderPlacedEvent .
+
 :orderRepository
     a            ddd:Repository ;
     rdfs:label   "Order Repository"@en ;
     ddd:persists :orderAggregate .
+
+# --- Enum: OrderStatus ---------------------------------------------------------
+
+:orderStatusEnum
+    a                ddd:Enum ;
+    rdfs:label       "OrderStatus (enum)"@en ;
+    ddd:belongsTo    :context ;
+    ddd:realizesTerm :orderStatusTerm ;
+    ddd:hasValue     :statusPlaced, :statusShipped, :statusCancelled .
+
+:statusPlaced
+    a          ddd:EnumValue ;
+    rdfs:label "Placed"@en .
+
+:statusShipped
+    a          ddd:EnumValue ;
+    rdfs:label "Shipped"@en .
+
+:statusCancelled
+    a          ddd:EnumValue ;
+    rdfs:label "Cancelled"@en .

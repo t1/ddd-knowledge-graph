@@ -11,10 +11,16 @@
 # Classes
 #################################################################
 
-ddd:DomainObject
+ddd:ModelElement
     a            owl:Class ;
-    rdfs:label   "Domain Object"@en ;
-    rdfs:comment "Common superclass of entities and value objects: the building blocks of an aggregate's model. Aggregates themselves are not domain objects — they are consistency boundaries."@en .
+    rdfs:label   "Model Element"@en ;
+    rdfs:comment "Top-level class of all tactical model elements that belong to a bounded context: aggregates, domain objects, enums, events, repositories, services, factories, specifications."@en .
+
+ddd:DomainObject
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:label      "Domain Object"@en ;
+    rdfs:comment    "Common superclass of entities and value objects: the building blocks of an aggregate's model. Aggregates themselves are not domain objects — they are consistency boundaries."@en .
 
 ddd:Entity
     a               owl:Class ;
@@ -28,9 +34,20 @@ ddd:ValueObject
     rdfs:label      "Value Object"@en ;
     rdfs:comment    "An immutable domain object without identity, compared by its attributes."@en .
 
+ddd:Enum
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:label      "Enum"@en ;
+    rdfs:comment    "A fixed set of named values (enumeration). Its members are ddd:EnumValue instances linked via ddd:hasValue."@en .
+
+ddd:EnumValue
+    a            owl:Class ;
+    rdfs:label   "Enum Value"@en ;
+    rdfs:comment "A single named member of a ddd:Enum, linked to it via ddd:hasValue. Not a model element itself — it belongs to the enum, which belongs to the context."@en .
+
 []
     a           owl:AllDisjointClasses ;
-    owl:members ( ddd:Entity ddd:ValueObject ) .
+    owl:members ( ddd:Entity ddd:ValueObject ddd:Enum ) .
 
 ddd:AggregateRoot
     a               owl:Class ;
@@ -39,22 +56,26 @@ ddd:AggregateRoot
     rdfs:comment    "The single entry point entity of an aggregate; the only member other objects may reference from outside."@en .
 
 ddd:Aggregate
-    a            owl:Class ;
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
     rdfs:label   "Aggregate"@en ;
     rdfs:comment "A cluster of entities and value objects treated as a consistency boundary, identified by its aggregate root."@en .
 
 ddd:DomainEvent
-    a            owl:Class ;
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
     rdfs:label   "Domain Event"@en ;
     rdfs:comment "A record of something that happened in the domain that other parts may react to."@en .
 
 ddd:Repository
-    a            owl:Class ;
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
     rdfs:label   "Repository"@en ;
     rdfs:comment "Mediates between the domain and persistence, exposing collection-like access to aggregates."@en .
 
 ddd:Service
-    a            owl:Class ;
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
     rdfs:label   "Service"@en ;
     rdfs:comment "A stateless operation that does not belong to any entity or value object."@en .
 
@@ -75,12 +96,14 @@ ddd:ApplicationService
     owl:members ( ddd:DomainService ddd:ApplicationService ) .
 
 ddd:Factory
-    a            owl:Class ;
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
     rdfs:label   "Factory"@en ;
     rdfs:comment "Encapsulates complex creation logic of aggregates or objects."@en .
 
 ddd:Specification
-    a            owl:Class ;
+    a               owl:Class ;
+    rdfs:subClassOf ddd:ModelElement ;
     rdfs:label   "Specification"@en ;
     rdfs:comment "A reusable, composable predicate encapsulating a business rule, e.g. for validation or as repository selection criteria."@en .
 
@@ -88,12 +111,20 @@ ddd:Specification
 # Object properties
 #################################################################
 
-ddd:containedIn
+ddd:belongsTo
     a            owl:ObjectProperty ;
-    rdfs:label   "contained in"@en ;
-    rdfs:domain  ddd:Aggregate ;
+    rdfs:label   "belongs to"@en ;
+    rdfs:domain  ddd:ModelElement ;
     rdfs:range   ddd:BoundedContext ;
-    rdfs:comment "Links an aggregate to the bounded context whose model it belongs to."@en .
+    rdfs:comment "Links a model element (aggregate, entity, value object, enum, service, repository, event, factory, specification) to the bounded context whose model it belongs to."@en .
+
+ddd:containedIn
+    a                  owl:ObjectProperty ;
+    rdfs:subPropertyOf ddd:belongsTo ;
+    rdfs:label         "contained in"@en ;
+    rdfs:domain        ddd:Aggregate ;
+    rdfs:range         ddd:BoundedContext ;
+    rdfs:comment        "Links an aggregate to the bounded context whose model it belongs to. Narrower form of ddd:belongsTo."@en .
 
 ddd:hasAggregateRoot
     a            owl:ObjectProperty, owl:FunctionalProperty ;
@@ -136,3 +167,24 @@ ddd:composedOf
     rdfs:domain  ddd:Specification ;
     rdfs:range   ddd:Specification ;
     rdfs:comment "Other specifications this one is composed with (AND/OR/NOT)."@en .
+
+ddd:referencesEntity
+    a            owl:ObjectProperty ;
+    rdfs:label   "references entity"@en ;
+    rdfs:domain  ddd:ModelElement ;
+    rdfs:range   ddd:Entity ;
+    rdfs:comment "A cross-reference from one model element to an entity, e.g. across bounded contexts."@en .
+
+ddd:realizesTerm
+    a            owl:ObjectProperty ;
+    rdfs:label   "realizes term"@en ;
+    rdfs:domain  ddd:ModelElement ;
+    rdfs:range   ddd:UbiquitousLanguageTerm ;
+    rdfs:comment "Links a model element to the ubiquitous language term it implements — e.g. the Order aggregate realizes the 'Order' term."@en .
+
+ddd:hasValue
+    a            owl:ObjectProperty ;
+    rdfs:label   "has value"@en ;
+    rdfs:domain  ddd:Enum ;
+    rdfs:range   ddd:EnumValue ;
+    rdfs:comment "A member value of the enum."@en .
