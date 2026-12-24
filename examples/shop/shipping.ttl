@@ -1,4 +1,5 @@
 @prefix :        <https://w3id.org/ddd-knowledge-graph/example/shipping/> .
+@prefix shop:    <https://w3id.org/ddd-knowledge-graph/example/> .
 @prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -14,7 +15,8 @@
 :context
     a                      ddd:BoundedContext ;
     rdfs:label             "Shipping Context"@en ;
-    ddd:belongsToSubdomain :domain .
+    ddd:belongsToSubdomain :domain ;
+    ddd:inMap              shop:shopMap .
 
 :aggregate
     a                    ddd:Aggregate ;

@@ -7,25 +7,23 @@
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 
 # --- Context map (shared) -----------------------------------------------------
-# Per-context content lives in iam-context.ttl (iam:), order-context.ttl + order-glossary.ttl (order:),
-# shipping-context.ttl (shipping:), sales.ttl (sales:).
 
 :shopMap
-    a                   ddd:ContextMap ;
-    rdfs:label          "Shop context map"@en ;
-    ddd:hasContext      iam:context, order:context, shipping:context ;
-    ddd:hasRelationship :rel-order-shipping-tec, :rel-order-auth, :rel-order-shipping-org .
+    a          ddd:ContextMap ;
+    rdfs:label "Shop context map"@en .
 
 :rel-order-auth
     a                   ddd:AnticorruptionLayer ;
     rdfs:label          "ACL towards Auth Context"@en ;
     dcterms:description "Order protects itself from the generic Auth context's model via an ACL"@en ;
+    ddd:inMap           :shopMap ;
     ddd:upstream        iam:context ;
     ddd:downstream      order:context .
 
 :rel-order-shipping-tec
     a                   ddd:CustomerSupplier ;
     dcterms:description "Order calls Shipping"@en ;
+    ddd:inMap           :shopMap ;
     ddd:downstream      order:context ;
     ddd:upstream        shipping:context .
 
@@ -33,5 +31,6 @@
     a                   ddd:Partnership ;
     rdfs:label          "Partnership between Order and Shipping"@en ;
     dcterms:description "The teams of Order and Shipping coordinate APIs on eye-level."@en ;
+    ddd:inMap           :shopMap ;
     ddd:from            order:context ;
     ddd:to              shipping:context .

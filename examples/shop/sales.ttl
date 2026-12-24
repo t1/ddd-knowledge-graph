@@ -16,21 +16,22 @@
     a                      ddd:BoundedContext ;
     rdfs:label             "Quoting Context"@en ;
     dcterms:description  "Prices and product configuration; the term 'Order' means something different here than in Ordering."@en ;
-    ddd:belongsToSubdomain :domain .
+    ddd:belongsToSubdomain :domain ;
+    ddd:inMap              :salesMap .
 
 :orderingContext
     a                      ddd:BoundedContext ;
     rdfs:label             "Ordering Context"@en ;
-    ddd:belongsToSubdomain :domain .
+    ddd:belongsToSubdomain :domain ;
+    ddd:inMap              :salesMap .
 
 :salesMap
-    a                   ddd:ContextMap ;
-    rdfs:label          "Sales context map"@en ;
-    ddd:hasContext      :quotingContext, :orderingContext ;
-    ddd:hasRelationship :rel-quoting-ordering .
+    a          ddd:ContextMap ;
+    rdfs:label "Sales context map"@en .
 
 :rel-quoting-ordering
     a              ddd:CustomerSupplier ;
     rdfs:label     "Quoting supplies Ordering"@en ;
+    ddd:inMap      :salesMap ;
     ddd:upstream   :quotingContext ;
     ddd:downstream :orderingContext .

@@ -27,7 +27,7 @@ Describe your own architecture as instance data (see `examples/`), then query it
 reasoner/SHACL, e.g.:
 
 ```bash
-tools/validate examples/order/*.ttl
+tools/validate examples/shop/*.ttl
 ```
 
 Checks your files against the OWL ontology as well as all `queries/check-*.rq` files.
@@ -47,11 +47,19 @@ be expressed in OWL 2 RL, so it is checked by a SPARQL rule instead of the ontol
 
 Good defaults when writing Turtle instance data against this ontology (deviate when there is a reason):
 
-- **One block per entity** — all edges of an entity in a single Turtle block, in the file where it primarily belongs
-  (context + aggregates in `<context>-context.ttl`, terms in `glossary.ttl`).
-- **Naming** — camelCase `<concept><Type>`, e.g. `orderAggregate`, `orderTerm`, `orderStatusEnum`.
-- **Glossary vs. model** — terms link to their context via `ddd:definedIn`; model elements reference their term via
-  `ddd:realizesTerm`; enum members are `ddd:EnumValue`s pointing to their enum via `ddd:partOfEnum`, never glossary terms.
+- **One block per entity** — all edges of an entity in a single Turtle block, in the file where it primarily belongs.
+  Per-context namespaces and files under `examples/shop/`: `<context>.ttl` for the bounded context and its tactical
+  model, `<context>-glossary.ttl` for its ubiquitous language, `architecture.ttl` for the shared context map.
+- **Naming** — short camelCase local names; the namespace already scopes them, e.g. `:aggregate`, `:term`,
+  `:statusEnum` inside `.../example/order/`. Use `<concept><Type>` (e.g. `:iamDomain`, `:rel-order-auth`) only where
+  no context namespace scopes the name.
+- **Linguistic vs. model layer** — the glossary holds only `ddd:UbiquitousLanguageTerm`s, each pointing to its context
+  via `ddd:definedIn`. Model elements are not terms; they reference their term via `ddd:realizesTerm`. Enum members are
+  `ddd:EnumValue`s pointing to their enum via `ddd:partOfEnum` — never glossary terms.
+- **Edge direction** — membership edges point member→owner (`ddd:inMap`, `ddd:definedIn`, `ddd:partOfEnum`,
+  `ddd:partOfAggregate`, `ddd:containedIn`, `ddd:belongsTo`, `ddd:persistedBy`); structural/functional edges point
+  owner→member (`ddd:hasAggregateRoot`, `ddd:from`/`ddd:to`/`ddd:upstream`/`ddd:downstream`, `ddd:raises`,
+  `ddd:appliesTo`, `ddd:composedOf`).
 - **Prefixes** — empty prefix `:` first (things defined in the file), then `ddd:` for ontology terms.
 
 ## References
