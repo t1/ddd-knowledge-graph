@@ -1,0 +1,18 @@
+@prefix :        <https://w3id.org/ddd-knowledge-graph/example/order/> .
+@prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# --- Ubiquitous language glossary for the Order context ----------------------
+
+:term
+    a            ddd:UbiquitousLanguageTerm ;
+    rdfs:label   "Order"@en ;
+    ddd:definedIn :context ;
+    ddd:avoid    "Purchase", "Sale", "Transaction" .
+
+:statusTerm
+    a            ddd:UbiquitousLanguageTerm ;
+    rdfs:label   "Order Status"@en ;
+    ddd:definedIn :context ;
+    ddd:avoid    "Order State" .

@@ -1,33 +1,26 @@
 @prefix :         <https://w3id.org/ddd-knowledge-graph/example/> .
 @prefix ddd:      <https://w3id.org/ddd-knowledge-graph#> .
+@prefix iam:      <https://w3id.org/ddd-knowledge-graph/example/iam/> .
 @prefix order:    <https://w3id.org/ddd-knowledge-graph/example/order/> .
 @prefix shipping: <https://w3id.org/ddd-knowledge-graph/example/shipping/> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 
 # --- Context map (shared) -----------------------------------------------------
-# Per-context content lives in order-context.ttl (order:) and shipping-context.ttl (shipping:).
-
-:iam
-    a          ddd:GenericSubdomain ;
-    rdfs:label "Identity & Access Management"@en .
-
-:iamContext
-    a                      ddd:BoundedContext ;
-    rdfs:label             "Auth Context"@en ;
-    ddd:belongsToSubdomain :iam .
+# Per-context content lives in iam-context.ttl (iam:), order-context.ttl + order-glossary.ttl (order:),
+# shipping-context.ttl (shipping:), sales.ttl (sales:).
 
 :shopMap
     a                   ddd:ContextMap ;
     rdfs:label          "Shop context map"@en ;
-    ddd:hasContext      order:context, shipping:context, :iamContext ;
+    ddd:hasContext      iam:context, order:context, shipping:context ;
     ddd:hasRelationship :rel-order-shipping-tec, :rel-order-auth, :rel-order-shipping-org .
 
 :rel-order-auth
     a                   ddd:AnticorruptionLayer ;
     rdfs:label          "ACL towards Auth Context"@en ;
     dcterms:description "Order protects itself from the generic Auth context's model via an ACL"@en ;
-    ddd:upstream        :iamContext ;
+    ddd:upstream        iam:context ;
     ddd:downstream      order:context .
 
 :rel-order-shipping-tec

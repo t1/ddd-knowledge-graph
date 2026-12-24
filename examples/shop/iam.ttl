@@ -1,0 +1,14 @@
+@prefix :        <https://w3id.org/ddd-knowledge-graph/example/iam/> .
+@prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+
+# --- Identity & Access bounded context ------------------------------------------
+
+:domain
+    a          ddd:GenericSubdomain ;
+    rdfs:label "Identity & Access Management"@en .
+
+:context
+    a                      ddd:BoundedContext ;
+    rdfs:label             "Auth Context"@en ;
+    ddd:belongsToSubdomain :domain .

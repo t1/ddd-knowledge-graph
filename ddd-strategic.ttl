@@ -44,10 +44,16 @@ ddd:GenericSubdomain
     a           owl:AllDisjointClasses ;
     owl:members ( ddd:CoreDomain ddd:SupportingSubdomain ddd:GenericSubdomain ) .
 
-ddd:BoundedContext
+ddd:MapElement
     a            owl:Class ;
-    rdfs:label   "Bounded Context"@en ;
-    rdfs:comment "An explicit boundary within which a particular domain model and its ubiquitous language are consistent."@en .
+    rdfs:label   "Map Element"@en ;
+    rdfs:comment "Anything that can appear in a context map: a bounded context or a context relationship."@en .
+
+ddd:BoundedContext
+    a               owl:Class ;
+    rdfs:subClassOf ddd:MapElement ;
+    rdfs:label      "Bounded Context"@en ;
+    rdfs:comment    "An explicit boundary within which a particular domain model and its ubiquitous language are consistent."@en .
 
 ddd:ContextMap
     a            owl:Class ;
@@ -55,9 +61,10 @@ ddd:ContextMap
     rdfs:comment "The set of bounded contexts of a system and the relationships between them."@en .
 
 ddd:ContextRelationship
-    a            owl:Class ;
-    rdfs:label   "Context Relationship"@en ;
-    rdfs:comment "A directed relationship between two bounded contexts within a context map. The concrete relationship types (Partnership, SharedKernel, ...) are disjoint subclasses."@en .
+    a               owl:Class ;
+    rdfs:subClassOf ddd:MapElement ;
+    rdfs:label      "Context Relationship"@en ;
+    rdfs:comment    "A directed relationship between two bounded contexts within a context map. The concrete relationship types (Partnership, SharedKernel, ...) are disjoint subclasses."@en .
 
 ddd:AsymmetricRelationship
     a               owl:Class ;
@@ -127,19 +134,12 @@ ddd:belongsToSubdomain
     rdfs:range   ddd:Subdomain ;
     rdfs:comment "Links a bounded context to the subdomain it implements."@en .
 
-ddd:hasContext
+ddd:inMap
     a            owl:ObjectProperty ;
-    rdfs:label   "has context"@en ;
-    rdfs:domain  ddd:ContextMap ;
-    rdfs:range   ddd:BoundedContext ;
-    rdfs:comment "States that a bounded context is part of the context map."@en .
-
-ddd:hasRelationship
-    a            owl:ObjectProperty ;
-    rdfs:label   "has relationship"@en ;
-    rdfs:domain  ddd:ContextMap ;
-    rdfs:range   ddd:ContextRelationship ;
-    rdfs:comment "Attaches a relationship between bounded contexts to the context map."@en .
+    rdfs:label   "in map"@en ;
+    rdfs:domain  ddd:MapElement ;
+    rdfs:range   ddd:ContextMap ;
+    rdfs:comment "The context map a bounded context or context relationship belongs to."@en .
 
 ddd:from
     a            owl:ObjectProperty, owl:FunctionalProperty ;
@@ -171,12 +171,12 @@ ddd:downstream
     rdfs:range         ddd:BoundedContext ;
     rdfs:comment       "The downstream context in a customer-supplier style relationship."@en .
 
-ddd:hasTerm
+ddd:definedIn
     a            owl:ObjectProperty ;
-    rdfs:label   "has term"@en ;
-    rdfs:domain  ddd:BoundedContext ;
-    rdfs:range   ddd:UbiquitousLanguageTerm ;
-    rdfs:comment "Links a bounded context to a term of its ubiquitous language."@en .
+    rdfs:label   "defined in"@en ;
+    rdfs:domain  ddd:UbiquitousLanguageTerm ;
+    rdfs:range   ddd:BoundedContext ;
+    rdfs:comment "The bounded context in whose ubiquitous language this term is defined."@en .
 
 ddd:avoid
     a            owl:ObjectProperty ;

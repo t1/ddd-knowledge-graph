@@ -3,8 +3,8 @@
 An RDF/OWL vocabulary for describing software architectures using the strategic and tactical patterns of Domain-Driven
 Design (Evans, Vaughn).
 
-The namespace `https://w3id.org/ddd-knowledge-graph#` is registered on [w3id.org](https://w3id.org/ddd-knowledge-graph/)
-(redirecting to this repository's GitHub Pages) — all term IRIs dereference.
+The namespace `https://w3id.org/ddd-knowledge-graph#` is officially registered
+(redirecting to this repository's GitHub Pages).
 
 ## Modules
 
@@ -50,8 +50,8 @@ Good defaults when writing Turtle instance data against this ontology (deviate w
 - **One block per entity** — all edges of an entity in a single Turtle block, in the file where it primarily belongs
   (context + aggregates in `<context>-context.ttl`, terms in `glossary.ttl`).
 - **Naming** — camelCase `<concept><Type>`, e.g. `orderAggregate`, `orderTerm`, `orderStatusEnum`.
-- **Glossary vs. model** — `ddd:hasTerm` links a context only to `ddd:UbiquitousLanguageTerm`s; model elements reference
-  their term via `ddd:realizesTerm`; enum members are `ddd:EnumValue`s via `ddd:hasValue`, never glossary terms.
+- **Glossary vs. model** — terms link to their context via `ddd:definedIn`; model elements reference their term via
+  `ddd:realizesTerm`; enum members are `ddd:EnumValue`s pointing to their enum via `ddd:partOfEnum`, never glossary terms.
 - **Prefixes** — empty prefix `:` first (things defined in the file), then `ddd:` for ontology terms.
 
 ## References

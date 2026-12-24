@@ -38,12 +38,12 @@ ddd:Enum
     a               owl:Class ;
     rdfs:subClassOf ddd:ModelElement ;
     rdfs:label      "Enum"@en ;
-    rdfs:comment    "A fixed set of named values (enumeration). Its members are ddd:EnumValue instances linked via ddd:hasValue."@en .
+    rdfs:comment    "A fixed set of named values (enumeration). Its members are ddd:EnumValue instances linked via ddd:partOfEnum."@en .
 
 ddd:EnumValue
     a            owl:Class ;
     rdfs:label   "Enum Value"@en ;
-    rdfs:comment "A single named member of a ddd:Enum, linked to it via ddd:hasValue. Not a model element itself — it belongs to the enum, which belongs to the context."@en .
+    rdfs:comment "A single named member of a ddd:Enum, linked to it via ddd:partOfEnum. Not a model element itself — it belongs to the enum, which belongs to the context."@en .
 
 []
     a           owl:AllDisjointClasses ;
@@ -58,26 +58,26 @@ ddd:AggregateRoot
 ddd:Aggregate
     a               owl:Class ;
     rdfs:subClassOf ddd:ModelElement ;
-    rdfs:label   "Aggregate"@en ;
-    rdfs:comment "A cluster of entities and value objects treated as a consistency boundary, identified by its aggregate root."@en .
+    rdfs:label      "Aggregate"@en ;
+    rdfs:comment    "A cluster of entities and value objects treated as a consistency boundary, identified by its aggregate root."@en .
 
 ddd:DomainEvent
     a               owl:Class ;
     rdfs:subClassOf ddd:ModelElement ;
-    rdfs:label   "Domain Event"@en ;
-    rdfs:comment "A record of something that happened in the domain that other parts may react to."@en .
+    rdfs:label      "Domain Event"@en ;
+    rdfs:comment    "A record of something that happened in the domain that other parts may react to."@en .
 
 ddd:Repository
     a               owl:Class ;
     rdfs:subClassOf ddd:ModelElement ;
-    rdfs:label   "Repository"@en ;
-    rdfs:comment "Mediates between the domain and persistence, exposing collection-like access to aggregates."@en .
+    rdfs:label      "Repository"@en ;
+    rdfs:comment    "Mediates between the domain and persistence, exposing collection-like access to aggregates."@en .
 
 ddd:Service
     a               owl:Class ;
     rdfs:subClassOf ddd:ModelElement ;
-    rdfs:label   "Service"@en ;
-    rdfs:comment "A stateless operation that does not belong to any entity or value object."@en .
+    rdfs:label      "Service"@en ;
+    rdfs:comment    "A stateless operation that does not belong to any entity or value object."@en .
 
 ddd:DomainService
     a               owl:Class ;
@@ -98,14 +98,14 @@ ddd:ApplicationService
 ddd:Factory
     a               owl:Class ;
     rdfs:subClassOf ddd:ModelElement ;
-    rdfs:label   "Factory"@en ;
-    rdfs:comment "Encapsulates complex creation logic of aggregates or objects."@en .
+    rdfs:label      "Factory"@en ;
+    rdfs:comment    "Encapsulates complex creation logic of aggregates or objects."@en .
 
 ddd:Specification
     a               owl:Class ;
     rdfs:subClassOf ddd:ModelElement ;
-    rdfs:label   "Specification"@en ;
-    rdfs:comment "A reusable, composable predicate encapsulating a business rule, e.g. for validation or as repository selection criteria."@en .
+    rdfs:label      "Specification"@en ;
+    rdfs:comment    "A reusable, composable predicate encapsulating a business rule, e.g. for validation or as repository selection criteria."@en .
 
 #################################################################
 # Object properties
@@ -140,19 +140,19 @@ ddd:partOfAggregate
     rdfs:range   ddd:Aggregate ;
     rdfs:comment "Links an entity or value object to the aggregate it belongs to."@en .
 
-ddd:raisedBy
+ddd:raises
     a            owl:ObjectProperty ;
-    rdfs:label   "raised by"@en ;
+    rdfs:label   "raises"@en ;
     rdfs:domain  ddd:Aggregate ;
     rdfs:range   ddd:DomainEvent ;
     rdfs:comment "A domain event raised by the aggregate."@en .
 
-ddd:persists
+ddd:persistedBy
     a            owl:ObjectProperty ;
-    rdfs:label   "persists"@en ;
-    rdfs:domain  ddd:Repository ;
-    rdfs:range   ddd:Aggregate ;
-    rdfs:comment "The aggregate type a repository provides access to."@en .
+    rdfs:label   "persisted by"@en ;
+    rdfs:domain  ddd:Aggregate ;
+    rdfs:range   ddd:Repository ;
+    rdfs:comment "The repository that provides access to this aggregate type. A repository may persist many aggregates."@en .
 
 ddd:appliesTo
     a            owl:ObjectProperty ;
@@ -182,9 +182,9 @@ ddd:realizesTerm
     rdfs:range   ddd:UbiquitousLanguageTerm ;
     rdfs:comment "Links a model element to the ubiquitous language term it implements — e.g. the Order aggregate realizes the 'Order' term."@en .
 
-ddd:hasValue
+ddd:partOfEnum
     a            owl:ObjectProperty ;
-    rdfs:label   "has value"@en ;
-    rdfs:domain  ddd:Enum ;
-    rdfs:range   ddd:EnumValue ;
-    rdfs:comment "A member value of the enum."@en .
+    rdfs:label   "part of enum"@en ;
+    rdfs:domain  ddd:EnumValue ;
+    rdfs:range   ddd:Enum ;
+    rdfs:comment "The enum this value is a member of."@en .

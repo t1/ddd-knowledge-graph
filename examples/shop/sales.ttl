@@ -1,0 +1,36 @@
+@prefix :        <https://w3id.org/ddd-knowledge-graph/example/sales/> .
+@prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# --- One subdomain, two bounded contexts (not 1:1) ------------------------------
+# The Sales subdomain is too large for a single model, so it is split into
+# Quoting and Ordering — each a bounded context with its own ubiquitous language,
+# both belonging to the same subdomain.
+
+:domain
+    a          ddd:CoreDomain ;
+    rdfs:label "Sales"@en .
+
+:quotingContext
+    a                      ddd:BoundedContext ;
+    rdfs:label             "Quoting Context"@en ;
+    dcterms:description  "Prices and product configuration; the term 'Order' means something different here than in Ordering."@en ;
+    ddd:belongsToSubdomain :domain .
+
+:orderingContext
+    a                      ddd:BoundedContext ;
+    rdfs:label             "Ordering Context"@en ;
+    ddd:belongsToSubdomain :domain .
+
+:salesMap
+    a                   ddd:ContextMap ;
+    rdfs:label          "Sales context map"@en ;
+    ddd:hasContext      :quotingContext, :orderingContext ;
+    ddd:hasRelationship :rel-quoting-ordering .
+
+:rel-quoting-ordering
+    a              ddd:CustomerSupplier ;
+    rdfs:label     "Quoting supplies Ordering"@en ;
+    ddd:upstream   :quotingContext ;
+    ddd:downstream :orderingContext .

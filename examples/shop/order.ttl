@@ -5,62 +5,60 @@
 
 # --- Order bounded context ------------------------------------------------
 
-:subdomain
+:domain
     a          ddd:CoreDomain ;
     rdfs:label "Order"@en .
 
 :context
     a                      ddd:BoundedContext ;
     rdfs:label             "Order Context"@en ;
-    ddd:belongsToSubdomain :subdomain ;
-    ddd:hasTerm            :orderTerm, :orderStatusTerm .
+    ddd:belongsToSubdomain :domain .
 
 # --- Tactical model of the Order context ----------------------------------
 
-:orderAggregate
+:aggregate
     a                    ddd:Aggregate ;
     rdfs:label           "Order aggregate (Order context)"@en ;
     dcterms:description  "Order as modeled by the Order context: places, prices and owns the order lifecycle."@en ;
     ddd:containedIn      :context ;
-    ddd:hasAggregateRoot :orderEntity ;
-    ddd:realizesTerm     :orderTerm ;
-    ddd:referencesEntity <https://w3id.org/ddd-knowledge-graph/example/shipping/orderEntity> .
+    ddd:hasAggregateRoot :entity ;
+    ddd:realizesTerm     :term ;
+    ddd:raises           :placedEvent ;
+    ddd:persistedBy      :repository ;
+    ddd:referencesEntity <https://w3id.org/ddd-knowledge-graph/example/shipping/entity> .
 
-:orderEntity
+:entity
     a                   ddd:AggregateRoot ;
     rdfs:label          "Order (root entity, Order context)"@en ;
-    ddd:partOfAggregate :orderAggregate .
+    ddd:partOfAggregate :aggregate .
 
-:orderPlacedEvent
+:placedEvent
     a          ddd:DomainEvent ;
     rdfs:label "OrderPlaced"@en .
 
-:orderAggregate ddd:raisedBy :orderPlacedEvent .
-
-:orderAggregate ddd:raisedBy :orderPlacedEvent .
-
-:orderRepository
-    a            ddd:Repository ;
-    rdfs:label   "Order Repository"@en ;
-    ddd:persists :orderAggregate .
+:repository
+    a          ddd:Repository ;
+    rdfs:label "Order Repository"@en .
 
 # --- Enum: OrderStatus ---------------------------------------------------------
 
-:orderStatusEnum
+:statusEnum
     a                ddd:Enum ;
-    rdfs:label       "OrderStatus (enum)"@en ;
+    rdfs:label       "Order Status"@en ;
     ddd:belongsTo    :context ;
-    ddd:realizesTerm :orderStatusTerm ;
-    ddd:hasValue     :statusPlaced, :statusShipped, :statusCancelled .
+    ddd:realizesTerm :statusTerm .
 
 :statusPlaced
-    a          ddd:EnumValue ;
-    rdfs:label "Placed"@en .
+    a             ddd:EnumValue ;
+    rdfs:label    "Placed"@en ;
+    ddd:partOfEnum :statusEnum .
 
 :statusShipped
-    a          ddd:EnumValue ;
-    rdfs:label "Shipped"@en .
+    a             ddd:EnumValue ;
+    rdfs:label    "Shipped"@en ;
+    ddd:partOfEnum :statusEnum .
 
 :statusCancelled
-    a          ddd:EnumValue ;
-    rdfs:label "Cancelled"@en .
+    a             ddd:EnumValue ;
+    rdfs:label    "Cancelled"@en ;
+    ddd:partOfEnum :statusEnum .

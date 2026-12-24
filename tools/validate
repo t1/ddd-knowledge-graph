@@ -76,7 +76,7 @@ for p in g.subjects(RDF.type, OWL.ObjectProperty):
                 errors.append(f"RANGE: {s} --{p.split('#')[-1]}--> {o} but {o} is not a {r.split('#')[-1]}")
 
 # --- 3. orphan relationships ------------------------------------------------
-attached = set(g.objects(None, DDD.hasRelationship))
+attached = set(g.subjects(DDD.inMap, None))
 for rel in set(g.subjects(RDF.type, None)):
     if DDD.ContextRelationship in types_of(rel) and rel not in attached:
         errors.append(f"ORPHAN: relationship {rel} is not attached to any ContextMap")
