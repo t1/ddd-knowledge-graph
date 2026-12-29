@@ -18,6 +18,9 @@ For an example demoing the usage of all terms (except for `ddd:SharedKernel` and
 Both modules share the single namespace `https://w3id.org/ddd-knowledge-graph#` — instance files use just `ddd:` for
 strategic and tactical terms alike.
 
+Note: there is no single `ddd:Subdomain` class. Subdomains are typed as `ddd:CoreDomain`, `ddd:GenericSubdomain`, or
+`ddd:SupportingSubdomain` — SPARQL queries must match one of these (or rely on `rdfs:subClassOf` reasoning).
+
 - Language profile: **OWL 2 RL** (a subset of OWL 2 DL — everything here is also valid DL, so we can switch profiles
   later without redesign).
 - Serialization: Turtle, version-controlled, human-readable.
