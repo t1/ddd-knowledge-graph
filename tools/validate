@@ -97,6 +97,37 @@ for p in g.subjects(RDF.type, OWL.FunctionalProperty):
                 f"FUNCTIONAL: {s} has {len(objs)} values for {p.split('#')[-1]}: {sorted(map(str, objs))}"
             )
 
+# --- 4c. someValuesFrom restrictions -----------------------------------------
+# Every instance of a class with an owl:someValuesFrom superclass restriction
+# must have the property (or a subproperty) pointing to an instance of the filler.
+subprops = {}
+def all_subprops(p):
+    if p in subprops:
+        return subprops[p]
+    result = {p}
+    for s in g.subjects(RDFS.subPropertyOf, p):
+        result |= all_subprops(s)
+    subprops[p] = result
+    return result
+
+for x in set(g.subjects(RDF.type, None)):
+    for c in types_of(x):
+        for sup in g.objects(c, RDFS.subClassOf):
+            if (sup, RDF.type, OWL.Restriction) not in g:
+                continue
+            for p in g.objects(sup, OWL.onProperty):
+                fillers = list(g.objects(sup, OWL.someValuesFrom))
+                if not fillers:
+                    continue
+                if not any(f in types_of(o)
+                           for p2 in all_subprops(p)
+                           for o in g.objects(x, p2)
+                           for f in fillers):
+                    errors.append(
+                        f"RESTRICTION: {x} is a {c.split('#')[-1]} but has no "
+                        f"{p.split('#')[-1]} to a {fillers[0].split('#')[-1]}"
+                    )
+
 # --- 5. SPARQL rule checks ---------------------------------------------------
 # Negation-based rules that OWL 2 RL cannot express, one file per rule in
 # queries/check-*.rq; every result row is reported as a problem.

@@ -1,0 +1,13 @@
+@prefix :        <https://w3id.org/ddd-knowledge-graph/shop-example/sales/quoting/> .
+@prefix sales:   <https://w3id.org/ddd-knowledge-graph/shop-example/sales/> .
+@prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# --- Ubiquitous language glossary for the Quoting context ----------------------
+
+:term
+    a                ddd:UbiquitousLanguageTerm ;
+    rdfs:label       "Quote"@en ;
+    dcterms:description "A priced offer with a validity period, created by the Quoting context. When the customer accepts it, Ordering turns it into an Order."@en ;
+    ddd:definedIn    sales:quotingContext .

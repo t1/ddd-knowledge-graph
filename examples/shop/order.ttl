@@ -1,5 +1,5 @@
-@prefix :        <https://w3id.org/ddd-knowledge-graph/example/order/> .
-@prefix shop:    <https://w3id.org/ddd-knowledge-graph/example/> .
+@prefix :        <https://w3id.org/ddd-knowledge-graph/shop-example/order/> .
+@prefix shop:    <https://w3id.org/ddd-knowledge-graph/shop-example/> .
 @prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -14,7 +14,7 @@
     a                      ddd:BoundedContext ;
     rdfs:label             "Order Context"@en ;
     ddd:belongsToSubdomain :domain ;
-    ddd:inMap              shop:shopMap .
+    ddd:inMap              shop:map .
 
 # --- Tactical model of the Order context ----------------------------------
 
@@ -26,8 +26,7 @@
     ddd:hasAggregateRoot :entity ;
     ddd:realizesTerm     :term ;
     ddd:raises           :placedEvent ;
-    ddd:persistedBy      :repository ;
-    ddd:referencesEntity <https://w3id.org/ddd-knowledge-graph/example/shipping/entity> .
+    ddd:persistedBy      :repository .
 
 :entity
     a                   ddd:AggregateRoot ;
@@ -35,12 +34,65 @@
     ddd:partOfAggregate :aggregate .
 
 :placedEvent
-    a          ddd:DomainEvent ;
-    rdfs:label "OrderPlaced"@en .
+    a            ddd:DomainEvent ;
+    rdfs:label   "OrderPlaced"@en ;
+    ddd:belongsTo :context .
 
 :repository
-    a          ddd:Repository ;
-    rdfs:label "Order Repository"@en .
+    a            ddd:Repository ;
+    rdfs:label   "Order Repository"@en ;
+    ddd:belongsTo :context .
+
+:line
+    a                   ddd:Entity ;
+    rdfs:label          "Order Line"@en ;
+    dcterms:description "A single line item of the order; has its own identity but is only reachable via the Order aggregate root."@en ;
+    ddd:partOfAggregate :aggregate ;
+    ddd:realizesTerm    :lineTerm .
+
+:money
+    a                   ddd:ValueObject ;
+    rdfs:label          "Money"@en ;
+    dcterms:description "An immutable amount with currency; compared by value, not identity."@en ;
+    ddd:partOfAggregate :aggregate ;
+    ddd:realizesTerm    :moneyTerm .
+
+:pricingService
+    a            ddd:DomainService ;
+    rdfs:label   "Pricing Service"@en ;
+    dcterms:description "Computes the total price of an order — domain logic that fits neither the Order entity nor a value object."@en ;
+    ddd:belongsTo :context .
+
+:placeOrderService
+    a            ddd:ApplicationService ;
+    rdfs:label   "Place Order Service"@en ;
+    dcterms:description "Orchestrates the PlaceOrder use case: validate, price, persist, raise OrderPlaced — no domain logic of its own."@en ;
+    ddd:belongsTo :context .
+
+:factory
+    a            ddd:Factory ;
+    rdfs:label   "Order Factory"@en ;
+    dcterms:description "Creates Order aggregates from a cart, encapsulating the complex creation logic."@en ;
+    ddd:belongsTo :context .
+
+# --- Specifications ------------------------------------------------------------
+
+:placedSpec
+    a            ddd:Specification ;
+    rdfs:label   "Status is Placed"@en ;
+    ddd:belongsTo :context .
+
+:notCancelledSpec
+    a            ddd:Specification ;
+    rdfs:label   "Status is not Cancelled"@en ;
+    ddd:belongsTo :context .
+
+:shippableSpec
+    a             ddd:Specification ;
+    rdfs:label    "Shippable order (Placed AND not Cancelled)"@en ;
+    ddd:belongsTo :context ;
+    ddd:appliesTo :aggregate ;
+    ddd:composedOf :placedSpec, :notCancelledSpec .
 
 # --- Enum: OrderStatus ---------------------------------------------------------
 

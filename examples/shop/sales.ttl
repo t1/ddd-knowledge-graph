@@ -1,16 +1,15 @@
-@prefix :        <https://w3id.org/ddd-knowledge-graph/example/sales/> .
+@prefix :        <https://w3id.org/ddd-knowledge-graph/shop-example/sales/> .
+@prefix quoting: <https://w3id.org/ddd-knowledge-graph/shop-example/sales/quoting/> .
 @prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 # --- One subdomain, two bounded contexts (not 1:1) ------------------------------
-# The Sales subdomain is too large for a single model, so it is split into
-# Quoting and Ordering — each a bounded context with its own ubiquitous language,
-# both belonging to the same subdomain.
 
 :domain
-    a          ddd:CoreDomain ;
-    rdfs:label "Sales"@en .
+    a                   ddd:CoreDomain ;
+    rdfs:label          "Sales"@en ;
+    dcterms:description "Too large for a single model: split into Quoting and Ordering, each a bounded context with its own ubiquitous language."@en .
 
 :quotingContext
     a                      ddd:BoundedContext ;
@@ -18,6 +17,21 @@
     dcterms:description  "Prices and product configuration; the term 'Order' means something different here than in Ordering."@en ;
     ddd:belongsToSubdomain :domain ;
     ddd:inMap              :salesMap .
+
+# --- Tactical model of the Quoting context --------------------------------------
+
+:quote
+    a                    ddd:Aggregate ;
+    rdfs:label           "Quote aggregate (Quoting context)"@en ;
+    dcterms:description  "A priced offer with a validity period; on acceptance, Ordering turns it into an Order."@en ;
+    ddd:containedIn      :quotingContext ;
+    ddd:hasAggregateRoot :quoteEntity ;
+    ddd:realizesTerm     quoting:term .
+
+:quoteEntity
+    a                   ddd:AggregateRoot ;
+    rdfs:label          "Quote (root entity, Quoting context)"@en ;
+    ddd:partOfAggregate :quote .
 
 :orderingContext
     a                      ddd:BoundedContext ;
@@ -29,9 +43,19 @@
     a          ddd:ContextMap ;
     rdfs:label "Sales context map"@en .
 
-:rel-quoting-ordering
+:quotingOrderingCustomerSupplier
     a              ddd:CustomerSupplier ;
     rdfs:label     "Quoting supplies Ordering"@en ;
     ddd:inMap      :salesMap ;
+    ddd:synchronous true ;
     ddd:upstream   :quotingContext ;
     ddd:downstream :orderingContext .
+
+:quoteAcceptedCustomerSupplier
+    a                   ddd:CustomerSupplier ;
+    rdfs:label          "Quote acceptance"@en ;
+    dcterms:description "Customer accepts a quote: Quoting commands Ordering to create the order from it — async command over a queue, guaranteed processing (never fire-and-forget)."@en ;
+    ddd:inMap           :salesMap ;
+    ddd:synchronous     false ;
+    ddd:upstream        :quotingContext ;
+    ddd:downstream      :orderingContext .

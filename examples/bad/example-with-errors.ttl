@@ -16,29 +16,31 @@
 :orderContext
     a                      ddd:BoundedContext ;
     rdfs:label             "Order Context"@en ;
-    ddd:belongsToSubdomain :coreSales .
+    ddd:belongsToSubdomain :coreSales ;
+    ddd:inMap              :map .
 
 :iamContext
     a                      ddd:BoundedContext ;
     rdfs:label             "Auth Context"@en ;
     # ERROR 2: belongsToSubdomain must point to a Subdomain, not a BoundedContext
-    ddd:belongsToSubdomain :iamContext .
+    ddd:belongsToSubdomain :iamContext ;
+    ddd:inMap              :map .
 
 :map
-    a                   ddd:ContextMap ;
-    rdfs:label          "Broken map"@en ;
-    ddd:hasContext      :orderContext, :iamContext ;
-    ddd:hasRelationship :rel1, :rel2 .
+    a          ddd:ContextMap ;
+    rdfs:label "Broken map"@en .
 
 # ERROR 3: one relationship typed as two disjoint relationship types
 # (Conformist and SharedKernel at the same time)
 :rel1
+    ddd:inMap :map ;
     a        ddd:Conformist, ddd:SharedKernel ;
     ddd:from :iamContext ;
     ddd:to   :orderContext .
 
 # ERROR 4: from must point to a BoundedContext, not a ContextMap
 :rel2
+    ddd:inMap :map ;
     a        ddd:Partnership ;
     ddd:from :map ;
     ddd:to   :orderContext .
@@ -52,11 +54,13 @@
 # ERROR 6: context in the map without a subdomain (completeness gap)
 :shippingContext
     a          ddd:BoundedContext ;
-    rdfs:label "Shipping Context"@en .
+    rdfs:label "Shipping Context"@en ;
+    ddd:inMap  :map .
 
 # ERROR 7: upstream/downstream used on a symmetric relationship type
 # (Partnership is not an AsymmetricRelationship; from/to required)
 :relSymmetric
+    ddd:inMap :map ;
     a              ddd:Partnership ;
     ddd:upstream   :orderContext ;
     ddd:downstream :iamContext .
@@ -64,12 +68,50 @@
 # ERROR 8: asymmetric relationship uses only from/to, no
 # upstream/downstream (detected by queries/asymmetric-without-direction.rq)
 :relNoDirection
+    ddd:inMap :map ;
     a        ddd:CustomerSupplier ;
     ddd:from :iamContext ;
     ddd:to   :orderContext .
 
 # ERROR 9: relationship with more than one from (from is functional)
 :relTwoSources
+    ddd:inMap :map ;
     a        ddd:Partnership ;
     ddd:from :iamContext, :orderContext ;
     ddd:to   :orderContext .
+
+# ERROR 10: glossary term not defined in any bounded context (restriction)
+:lonelyTerm
+    a          ddd:UbiquitousLanguageTerm ;
+    rdfs:label "Lonely"@en .
+
+# ERROR 11: enum value not part of any enum (restriction)
+:lonelyValue
+    a          ddd:EnumValue ;
+    rdfs:label "LonelyValue"@en .
+
+# ERROR 12: aggregate without an aggregate root (restriction)
+:rootlessAggregate
+    a               ddd:Aggregate ;
+    rdfs:label      "Rootless"@en ;
+    ddd:containedIn :orderContext .
+
+# ERROR 13: model element (service) without belongsTo (restriction)
+:lonelyService
+    a          ddd:Service ;
+    rdfs:label "Lonely Service"@en .
+
+# ERROR 14: avoid must point to a literal, not an IRI (range)
+:termWithIriAvoid
+    a            ddd:UbiquitousLanguageTerm ;
+    rdfs:label   "Term"@en ;
+    ddd:definedIn :orderContext ;
+    ddd:avoid    :orderContext .
+
+# ERROR 15: typed as both Enum and Entity (disjoint classes)
+:enumEntity
+    a             ddd:Enum, ddd:Entity ;
+    ddd:belongsTo :orderContext .
+
+# ERROR 16: inMap used on a Subdomain, which is not a MapElement (domain)
+:coreSales ddd:inMap :map .

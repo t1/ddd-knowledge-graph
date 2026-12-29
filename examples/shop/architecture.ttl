@@ -1,36 +1,64 @@
-@prefix :         <https://w3id.org/ddd-knowledge-graph/example/> .
+@prefix :         <https://w3id.org/ddd-knowledge-graph/shop-example/> .
 @prefix ddd:      <https://w3id.org/ddd-knowledge-graph#> .
-@prefix iam:      <https://w3id.org/ddd-knowledge-graph/example/iam/> .
-@prefix order:    <https://w3id.org/ddd-knowledge-graph/example/order/> .
-@prefix shipping: <https://w3id.org/ddd-knowledge-graph/example/shipping/> .
+@prefix iam:      <https://w3id.org/ddd-knowledge-graph/shop-example/iam/> .
+@prefix order:    <https://w3id.org/ddd-knowledge-graph/shop-example/order/> .
+@prefix shipping: <https://w3id.org/ddd-knowledge-graph/shop-example/shipping/> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 
 # --- Context map (shared) -----------------------------------------------------
 
-:shopMap
+:map
     a          ddd:ContextMap ;
     rdfs:label "Shop context map"@en .
 
-:rel-order-auth
+:iamOrderAnticorruptionLayer
     a                   ddd:AnticorruptionLayer ;
     rdfs:label          "ACL towards Auth Context"@en ;
     dcterms:description "Order protects itself from the generic Auth context's model via an ACL"@en ;
-    ddd:inMap           :shopMap ;
+    ddd:inMap           :map ;
     ddd:upstream        iam:context ;
     ddd:downstream      order:context .
 
-:rel-order-shipping-tec
-    a                   ddd:CustomerSupplier ;
-    dcterms:description "Order calls Shipping"@en ;
-    ddd:inMap           :shopMap ;
-    ddd:downstream      order:context ;
-    ddd:upstream        shipping:context .
+:iamOrderPublishedLanguage
+    a                   ddd:PublishedLanguage ;
+    rdfs:label          "OpenID Connect"@en ;
+    dcterms:description "Auth publishes OpenID Connect as its published language (sync HTTP token exchange)."@en ;
+    ddd:inMap         :map ;
+    ddd:synchronous   true ;
+    ddd:upstream      iam:context ;
+    ddd:downstream    order:context .
 
-:rel-order-shipping-org
+:shippingOrderCustomerSupplier
+    a                   ddd:CustomerSupplier ;
+    dcterms:description "Shipping supplies the ShipOrder service; the Order process calls it as its customer (sync command)."@en ;
+    ddd:inMap           :map ;
+    ddd:synchronous     true ;
+    ddd:upstream        shipping:context ;
+    ddd:downstream      order:context .
+
+:orderShippingOpenHostService
+    a                   ddd:OpenHostService ;
+    rdfs:label          "Order details API for Shipping"@en ;
+    dcterms:description "Shipping fetches order details from Order's API (sync read)."@en ;
+    ddd:inMap      :map ;
+    ddd:synchronous true ;
+    ddd:upstream   order:context ;
+    ddd:downstream shipping:context .
+
+:shippingOrderPublishedLanguage
+    a                   ddd:PublishedLanguage ;
+    rdfs:label          "Shipping outcome events"@en ;
+    dcterms:description "Shipping publishes outcome events (OrderShipped, OutOfStock) that Order consumes (async)."@en ;
+    ddd:inMap         :map ;
+    ddd:synchronous   false ;
+    ddd:upstream      shipping:context ;
+    ddd:downstream    order:context .
+
+:orderShippingPartnership
     a                   ddd:Partnership ;
     rdfs:label          "Partnership between Order and Shipping"@en ;
     dcterms:description "The teams of Order and Shipping coordinate APIs on eye-level."@en ;
-    ddd:inMap           :shopMap ;
+    ddd:inMap           :map ;
     ddd:from            order:context ;
     ddd:to              shipping:context .

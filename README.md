@@ -6,6 +6,8 @@ Design (Evans, Vaughn).
 The namespace `https://w3id.org/ddd-knowledge-graph#` is officially registered
 (redirecting to this repository's GitHub Pages).
 
+For an example demoing the usage of all terms (except for `ddd:SharedKernel` and `ddd:Conformist`), see [examples/shop](examples/shop/).
+
 ## Modules
 
 | File                                     | Content                                                                                               |
@@ -23,7 +25,7 @@ strategic and tactical terms alike.
 
 ## Usage
 
-Describe your own architecture as instance data (see `examples/`), then query it with SPARQL or validate it with a
+Describe your own architecture as instance data (see [examples/](examples/)), then query it with SPARQL or validate it with a
 reasoner/SHACL, e.g.:
 
 ```bash
@@ -31,6 +33,10 @@ tools/validate examples/shop/*.ttl
 ```
 
 Checks your files against the OWL ontology as well as all `queries/check-*.rq` files.
+
+To explore the files interactively with SPARQL, use the
+[knowledge-graph-mcp](https://github.com/t1/knowledge-graph-mcp) MCP server: load the ontology modules plus your
+instance files as a dataset and query them directly.
 
 ## Design decisions
 
@@ -51,8 +57,9 @@ Good defaults when writing Turtle instance data against this ontology (deviate w
   Per-context namespaces and files under `examples/shop/`: `<context>.ttl` for the bounded context and its tactical
   model, `<context>-glossary.ttl` for its ubiquitous language, `architecture.ttl` for the shared context map.
 - **Naming** — short camelCase local names; the namespace already scopes them, e.g. `:aggregate`, `:term`,
-  `:statusEnum` inside `.../example/order/`. Use `<concept><Type>` (e.g. `:iamDomain`, `:rel-order-auth`) only where
-  no context namespace scopes the name.
+  `:statusEnum` inside `.../shop-example/order/`. Where no context namespace scopes the name, use
+  `<concept><Type>` (e.g. `:iamDomain`) — and for context relationships `<upstream-or-from><downstream-or-to><Type>`
+  (e.g. `:iamOrderAnticorruptionLayer`, `:orderShippingPartnership`).
 - **Linguistic vs. model layer** — the glossary holds only `ddd:UbiquitousLanguageTerm`s, each pointing to its context
   via `ddd:definedIn`. Model elements are not terms; they reference their term via `ddd:realizesTerm`. Enum members are
   `ddd:EnumValue`s pointing to their enum via `ddd:partOfEnum` — never glossary terms.
@@ -61,6 +68,12 @@ Good defaults when writing Turtle instance data against this ontology (deviate w
   owner→member (`ddd:hasAggregateRoot`, `ddd:from`/`ddd:to`/`ddd:upstream`/`ddd:downstream`, `ddd:raises`,
   `ddd:appliesTo`, `ddd:composedOf`).
 - **Prefixes** — empty prefix `:` first (things defined in the file), then `ddd:` for ontology terms.
+
+### Messaging semantics: events vs. commands
+
+- **Events are facts** (past tense, something that happened) — fire-and-forget is fine; consumers react but no one is obligated.
+- **Commands are intents** — the receiver is expected to handle them. Sync commands are blocking API calls; async commands must be **queued** (guaranteed processing, retries) — never fire-and-forget.
+- `ddd:synchronous` on a relationship marks the channel (sync API vs. async messaging); `ddd:DomainEvent` is always a fact, never a command.
 
 ## References
 

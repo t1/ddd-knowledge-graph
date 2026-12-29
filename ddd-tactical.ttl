@@ -36,14 +36,20 @@ ddd:ValueObject
 
 ddd:Enum
     a               owl:Class ;
-    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:subClassOf ddd:ModelElement ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:belongsTo ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
     rdfs:label      "Enum"@en ;
     rdfs:comment    "A fixed set of named values (enumeration). Its members are ddd:EnumValue instances linked via ddd:partOfEnum."@en .
 
 ddd:EnumValue
-    a            owl:Class ;
-    rdfs:label   "Enum Value"@en ;
-    rdfs:comment "A single named member of a ddd:Enum, linked to it via ddd:partOfEnum. Not a model element itself — it belongs to the enum, which belongs to the context."@en .
+    a               owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+                      owl:onProperty ddd:partOfEnum ;
+                      owl:someValuesFrom ddd:Enum ] ;
+    rdfs:label      "Enum Value"@en ;
+    rdfs:comment    "A single named member of a ddd:Enum, linked to it via ddd:partOfEnum. Not a model element itself — it belongs to the enum, which belongs to the context."@en .
 
 []
     a           owl:AllDisjointClasses ;
@@ -57,25 +63,40 @@ ddd:AggregateRoot
 
 ddd:Aggregate
     a               owl:Class ;
-    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:subClassOf ddd:ModelElement ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:hasAggregateRoot ;
+                      owl:someValuesFrom ddd:AggregateRoot ] ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:belongsTo ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
     rdfs:label      "Aggregate"@en ;
     rdfs:comment    "A cluster of entities and value objects treated as a consistency boundary, identified by its aggregate root."@en .
 
 ddd:DomainEvent
     a               owl:Class ;
-    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:subClassOf ddd:ModelElement ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:belongsTo ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
     rdfs:label      "Domain Event"@en ;
     rdfs:comment    "A record of something that happened in the domain that other parts may react to."@en .
 
 ddd:Repository
     a               owl:Class ;
-    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:subClassOf ddd:ModelElement ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:belongsTo ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
     rdfs:label      "Repository"@en ;
     rdfs:comment    "Mediates between the domain and persistence, exposing collection-like access to aggregates."@en .
 
 ddd:Service
     a               owl:Class ;
-    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:subClassOf ddd:ModelElement ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:belongsTo ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
     rdfs:label      "Service"@en ;
     rdfs:comment    "A stateless operation that does not belong to any entity or value object."@en .
 
@@ -97,13 +118,19 @@ ddd:ApplicationService
 
 ddd:Factory
     a               owl:Class ;
-    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:subClassOf ddd:ModelElement ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:belongsTo ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
     rdfs:label      "Factory"@en ;
     rdfs:comment    "Encapsulates complex creation logic of aggregates or objects."@en .
 
 ddd:Specification
     a               owl:Class ;
-    rdfs:subClassOf ddd:ModelElement ;
+    rdfs:subClassOf ddd:ModelElement ,
+                    [ a owl:Restriction ;
+                      owl:onProperty ddd:belongsTo ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
     rdfs:label      "Specification"@en ;
     rdfs:comment    "A reusable, composable predicate encapsulating a business rule, e.g. for validation or as repository selection criteria."@en .
 

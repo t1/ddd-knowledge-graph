@@ -1,12 +1,11 @@
-@prefix :        <https://w3id.org/ddd-knowledge-graph/example/shipping/> .
-@prefix shop:    <https://w3id.org/ddd-knowledge-graph/example/> .
+@prefix :        <https://w3id.org/ddd-knowledge-graph/shop-example/shipping/> .
+@prefix shop:    <https://w3id.org/ddd-knowledge-graph/shop-example/> .
 @prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
+@prefix order:   <https://w3id.org/ddd-knowledge-graph/shop-example/order/> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 # --- Shipping bounded context -------------------------------------------------
-# The "Order" concept also exists here — the same term, different meaning
-# (ubiquitous language diverges across contexts); modelled as its own aggregate.
 
 :domain
     a          ddd:SupportingSubdomain ;
@@ -15,15 +14,30 @@
 :context
     a                      ddd:BoundedContext ;
     rdfs:label             "Shipping Context"@en ;
+    dcterms:description    "The 'Order' concept also exists here — same term, different meaning (ubiquitous language diverges across contexts)."@en ;
     ddd:belongsToSubdomain :domain ;
-    ddd:inMap              shop:shopMap .
+    ddd:inMap              shop:map .
 
 :aggregate
     a                    ddd:Aggregate ;
     rdfs:label           "Order aggregate (Shipping context)"@en ;
     dcterms:description  "Order as modeled by the Shipping context: only what is needed to ship — items, address, shipment state."@en ;
     ddd:containedIn      :context ;
-    ddd:hasAggregateRoot :entity .
+    ddd:hasAggregateRoot :entity ;
+    ddd:raises           :shippedEvent, :outOfStockEvent ;
+    ddd:referencesEntity order:entity .
+
+:shippedEvent
+    a                   ddd:DomainEvent ;
+    rdfs:label          "OrderShipped"@en ;
+    dcterms:description "Published asynchronously when the shipment leaves the warehouse; consumed by the Order context."@en ;
+    ddd:belongsTo       :context .
+
+:outOfStockEvent
+    a                   ddd:DomainEvent ;
+    rdfs:label          "OutOfStock"@en ;
+    dcterms:description "Published asynchronously when stock is insufficient to ship; consumed by the Order context."@en ;
+    ddd:belongsTo       :context .
 
 :entity
     a                   ddd:AggregateRoot ;

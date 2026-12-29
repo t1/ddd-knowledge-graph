@@ -1,4 +1,4 @@
-@prefix :        <https://w3id.org/ddd-knowledge-graph/example/order/> .
+@prefix :        <https://w3id.org/ddd-knowledge-graph/shop-example/order/> .
 @prefix ddd:     <https://w3id.org/ddd-knowledge-graph#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -16,3 +16,14 @@
     rdfs:label   "Order Status"@en ;
     ddd:definedIn :context ;
     ddd:avoid    "Order State" .
+
+:lineTerm
+    a            ddd:UbiquitousLanguageTerm ;
+    rdfs:label   "Order Line"@en ;
+    ddd:definedIn :context ;
+    ddd:avoid    "Order Item" .
+
+:moneyTerm
+    a            ddd:UbiquitousLanguageTerm ;
+    rdfs:label   "Money"@en ;
+    ddd:definedIn :context .

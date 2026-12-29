@@ -3,6 +3,7 @@
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/ddd-knowledge-graph>
     a                   owl:Ontology ;
@@ -119,9 +120,12 @@ ddd:PublishedLanguage
     owl:members ( ddd:Partnership ddd:SharedKernel ddd:CustomerSupplier ddd:Conformist ddd:AnticorruptionLayer ddd:OpenHostService ddd:PublishedLanguage ) .
 
 ddd:UbiquitousLanguageTerm
-    a            owl:Class ;
-    rdfs:label   "Ubiquitous Language Term"@en ;
-    rdfs:comment "A term of the ubiquitous language of a bounded context, with its canonical name as rdfs:label and alternative names to reject listed via ddd:avoid."@en .
+    a               owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+                      owl:onProperty ddd:definedIn ;
+                      owl:someValuesFrom ddd:BoundedContext ] ;
+    rdfs:label      "Ubiquitous Language Term"@en ;
+    rdfs:comment    "A term of the ubiquitous language of a bounded context, with its canonical name as rdfs:label and alternative names to reject listed via ddd:avoid. Every term must be defined in a context (ddd:definedIn)."@en .
 
 #################################################################
 # Object properties
@@ -140,6 +144,13 @@ ddd:inMap
     rdfs:domain  ddd:MapElement ;
     rdfs:range   ddd:ContextMap ;
     rdfs:comment "The context map a bounded context or context relationship belongs to."@en .
+
+ddd:synchronous
+    a            owl:DatatypeProperty ;
+    rdfs:label   "synchronous"@en ;
+    rdfs:domain  ddd:ContextRelationship ;
+    rdfs:range   xsd:boolean ;
+    rdfs:comment "True for blocking request/response interactions (sync reads and sync commands over an API), false for asynchronous messaging (events, async commands)."@en .
 
 ddd:from
     a            owl:ObjectProperty, owl:FunctionalProperty ;
