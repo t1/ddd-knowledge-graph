@@ -3,8 +3,16 @@
 An RDF/OWL vocabulary for describing software architectures using the strategic and tactical patterns of Domain-Driven
 Design (Evans, Vaughn).
 
-The namespace `https://w3id.org/ddd-knowledge-graph#` is officially registered
-(redirecting to this repository's GitHub Pages).
+The namespace `https://w3id.org/ddd-knowledge-graph#` is officially registered at
+<https://w3id.org/ddd-knowledge-graph/>, which content-negotiates on the `Accept` header: browsers get this HTML page,
+while RDF clients (`text/turtle`, `application/rdf+xml`, `*/*`, …) are answered with a `303 See Other` to the Turtle
+distribution document [`ddd.ttl`](ddd.ttl) — so an RDF loader such as the knowledge-graph MCP server can load the
+whole vocabulary from the single namespace URL.
+
+<!-- Machine-readable alternates of the w3id.org identifier (discoverable Turtle serializations) -->
+<link rel="alternate" type="text/turtle" href="https://w3id.org/ddd-knowledge-graph/ddd.ttl" title="DDD Knowledge Graph Ontology — full distribution document (owl:imports the strategic and tactical modules)" />
+<link rel="alternate" type="text/turtle" href="https://w3id.org/ddd-knowledge-graph/ddd-strategic.ttl" title="Strategic module — subdomains, bounded contexts, context maps, relationship types" />
+<link rel="alternate" type="text/turtle" href="https://w3id.org/ddd-knowledge-graph/ddd-tactical.ttl" title="Tactical module — aggregates, entities, value objects, domain events, repositories, services, factories, specifications" />
 
 For an example demoing the usage of all terms (except for `ddd:SharedKernel` and `ddd:Conformist`), see [examples/shop](examples/shop/).
 
@@ -12,6 +20,7 @@ For an example demoing the usage of all terms (except for `ddd:SharedKernel` and
 
 | File                                     | Content                                                                                               |
 |------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| [`ddd.ttl`](ddd.ttl)                     | Distribution document: `owl:imports` both modules — load this single file to get the whole vocabulary   |
 | [`ddd-strategic.ttl`](ddd-strategic.ttl) | Subdomains, bounded contexts, context maps, relationship types                                        |
 | [`ddd-tactical.ttl`](ddd-tactical.ttl)   | Aggregates, entities, value objects, domain events, repositories, services, factories, specifications |
 
